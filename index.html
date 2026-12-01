@@ -665,7 +665,12 @@
   .cal-view-seg button.on { background: var(--accent); color: #fff; }
   .cal-grid.year { grid-template-columns: repeat(3, 1fr); }
   .cal-month-tile { border: 0; border-radius: 12px; padding: 16px 10px; background: var(--card2); display: flex; flex-direction: column; gap: 4px; text-align: left; }
-  .cmt-name { font-size: 13px; font-weight: 600; } .cmt-amt { font-size: 16px; font-weight: 700; }
+  .lk-toggle { display: flex; width: 100%; justify-content: space-between; align-items: center; background: none; border: 0; color: inherit; min-height: 44px; text-align: left; cursor: pointer; } .lk-toggle span { color: var(--accent); font-size: 13px; } .lk-search { width: 100%; box-sizing: border-box; min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--card2); color: var(--text); padding: 0 12px; font-size: 14px; margin: 4px 0; } .lk-count { font-size: 12px; color: var(--muted); min-height: 4px; }
+  .owed-row { align-items: center; flex-wrap: wrap; gap: 6px; } .owed-wait { color: var(--muted); font-size: 12px; }
+  #calGrid.cal-grid.year { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px; } #calGrid.year .cal-month-tile { aspect-ratio: auto; min-height: 64px; justify-content: center; }
+  #getBackCommit { margin: 12px 0; } .gb-sub { font-size: 12px; color: var(--muted); margin: 2px 0 8px; line-height: 1.4; }
+  .imp-confirm { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 9999; display: flex; align-items: flex-end; justify-content: center; } .imp-confirm-box { background: var(--card); color: var(--text); width: 100%; max-width: 480px; border-radius: 16px 16px 0 0; padding: 20px 16px 24px; } .imp-confirm-box h3 { margin: 0 0 12px; font-size: 17px; font-weight: 600; } .ic-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; } .ic-row span { color: var(--muted); } .ic-row b { font-weight: 500; text-align: right; } .ic-warn { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--card2); border: 1px solid var(--line); font-size: 13px; } .ic-note { margin-top: 10px; font-size: 12px; color: var(--muted); } .ic-btns { display: flex; gap: 8px; margin-top: 16px; } .ic-btns button { flex: 1; min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--card2); color: var(--text); font-size: 15px; } .ic-btns .ic-ok { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .cal-month-tile { min-width: 0; padding: 12px 8px; } .cmt-name { font-size: 13px; font-weight: 500; } .cmt-amt { font-size: 14px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .cal-legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 11px; color: var(--muted); margin: 6px 2px 0; }
   .cal-legend i { width: 16px; height: 8px; border-radius: 2px; display: inline-block; }
   .cal-filter-chip { border: 0; background: var(--accent); color: #fff; border-radius: 999px; padding: 2px 10px; font-size: 11px; margin-left: 6px; }
@@ -1962,10 +1967,12 @@ function renderClaimsOwed_() {
   if (!open.length || VIEW_ONLY) { el.style.display = 'none'; el.innerHTML = ''; return; }
   const total = open.reduce((a, g) => a + (g.totalOut - g.totalIn), 0);
   el.style.display = '';
-  el.innerHTML = `<div class="owed-card"><div class="owed-title">⏳ Owed to you · RM${total.toFixed(2)}</div>` +
-    open.map(g => `<div class="owed-row"><span>${escapeHtml(g.remark)}</span><b>RM${(g.totalOut - g.totalIn).toFixed(2)}</b></div>`).join('') +
+  el.innerHTML = `<div class="owed-card"><div class="owed-title">Owed to you · RM${total.toFixed(2)}</div>` +
+    open.map((g, ix) => { const d0 = String(g.firstDate || '').slice(0, 10); const days = d0 ? Math.floor((Date.now() - new Date(d0 + 'T00:00:00').getTime()) / 86400000) : 0; const late = days >= 14; return `<div class="owed-row"><span>${escapeHtml(stripMark_(g.remark))}${late ? `<small class="owed-wait"> · waiting ${days} days</small>` : ''}</span><b>RM${(g.totalOut - g.totalIn).toFixed(2)}</b>${late ? `<button type="button" class="lock-btn" data-copy-claim="${ix}">Copy reminder</button>` : ''}</div>`; }).join('') +
     `<div class="owed-hint">Shows until the money comes back and is linked as a Claim.</div></div>`;
 }
+
+document.addEventListener('click', function (e) { const b = e.target.closest && e.target.closest('[data-copy-claim]'); if (!b) return; const g = outstandingClaims_()[Number(b.dataset.copyClaim)]; if (!g) return; const msg = 'Hi, just checking on my claim for ' + stripMark_(g.remark) + ' (RM' + (g.totalOut - g.totalIn).toFixed(2) + '). Could you help to process it when you can? Thank you.'; const done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy reminder'; }, 1500); }; try { navigator.clipboard.writeText(msg).then(done, done); } catch (er) { done(); } });
 
 // ===== Commitments =====
 const COMMIT_PRESETS = [
@@ -2581,8 +2588,8 @@ function notesViewHtml_() {
   }
   const by = {};
   open.forEach(g => { const tp = parseNote_(g.remark).topic || 'Unsorted'; (by[tp] = by[tp] || []).push(g); });
-  const tiles = Object.keys(by).map(tp => { const net = by[tp].reduce((a, g) => a + g.net, 0); const col = tp === 'Unsorted' ? '#8e8e93' : topicColor_(tp); return `<button class="cat-tile" data-topic="${escapeHtml(tp)}" style="--tc:${col}"><span class="ct-name">${escapeHtml(tp)}</span><span class="ct-sub">${by[tp].length} note${by[tp].length === 1 ? '' : 's'} · RM${net.toFixed(0)}</span></button>`; });
-  if (done.length) tiles.push(`<button class="cat-tile" data-topic="__done__" style="--tc:#8e8e93"><span class="ct-name">🔒 Settled</span><span class="ct-sub">${done.length} note${done.length === 1 ? '' : 's'}</span></button>`);
+  const tiles = Object.keys(by).map(tp => { const net = by[tp].reduce((a, g) => a + g.net, 0); const col = tp === 'Unsorted' ? '#8e8e93' : topicColor_(tp); return `<button class="cat-tile" data-topic="${escapeHtml(tp)}" style="--tc:${col}"><span class="ct-name">${escapeHtml(tp)}</span><span class="ct-sub">${by[tp].length} note${by[tp].length === 1 ? '' : 's'} · RM${Math.abs(net).toFixed(0)}</span></button>`; });
+  if (done.length) tiles.push(`<button class="cat-tile" data-topic="__done__" style="--tc:#8e8e93"><span class="ct-name">Settled</span><span class="ct-sub">${done.length} note${done.length === 1 ? '' : 's'}</span></button>`);
   html += tiles.length ? `<div class="cat-tiles">${tiles.join('')}</div>` : '<div class="empty">No notes yet. Tap the ✎ on a record and choose Note.</div>';
   return html;
 }
@@ -2784,13 +2791,15 @@ function renderFilterBar_() {
   const cv = document.getElementById('fbCatV'), av = document.getElementById('fbAccV'), ch = document.getElementById('filterChips');
   if (!cv) return;
   cv.textContent = activeFilter === 'All' ? 'All' : activeFilter + (activeSubFilter !== 'All' ? ' · ' + activeSubFilter : '');
-  const pt = periodCatTotals_()[activeFilter];
+  let pt = periodCatTotals_()[activeFilter];
+  if (activeFilter !== 'All' && activeSubFilter !== 'All') { const [f_, t_] = calRange_(); pt = 0; allTxns.forEach(x => { if (!x.date || x.date < f_ || x.date > t_ || x.category !== activeFilter || NON_SPEND_CATEGORIES.includes(x.category)) return; if (activeAccountFilter !== 'All' && x.account !== activeAccountFilter) return; if (normalizedSubTag(x.category, x.subTag || '') !== activeSubFilter && (x.subTag || '') !== activeSubFilter) return; pt += spendAmount(x); }); }
   av.textContent = activeAccountFilter;
   let h = '';
   if (activeFilter !== 'All') h += `<button class="soft-chip on" data-x="cat" style="--c:${colorFor(activeFilter)}">${escapeHtml(cv.textContent)}${pt ? ' · RM' + pt.toFixed(0) : ''} ✕</button>`;
+  if (selectedCalendarDay) { const dd_ = new Date(selectedCalendarDay + 'T00:00:00'); h += `<button class="soft-chip on" data-x="day">Showing ${dd_.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })} ✕</button>`; }
   if (activeAccountFilter !== 'All') h += `<button class="soft-chip on" data-x="acc">${escapeHtml(activeAccountFilter)} ✕</button>`;
   ch.innerHTML = h;
-  ch.querySelectorAll('[data-x]').forEach(b => { b.onclick = () => { if (b.dataset.x === 'cat') { activeFilter = 'All'; activeSubFilter = 'All'; } else activeAccountFilter = 'All'; render(); }; });
+  ch.querySelectorAll('[data-x]').forEach(b => { b.onclick = () => { if (b.dataset.x === 'cat') { activeFilter = 'All'; activeSubFilter = 'All'; } else if (b.dataset.x === 'day') { selectedCalendarDay = null; } else activeAccountFilter = 'All'; render(); }; });
 }
 document.getElementById('fbCat').onclick = () => {
   const sel = document.createElement('select');
@@ -3620,7 +3629,7 @@ if(cats.length&&c.sal>0){h+='<div class="ov-card"><div class="ov-h">Where your s
 var by={};all.forEach(function(t){var v=spendOf(t);if(v>0&&!isSalary(t))(by[t.category]=by[t.category]||[]).push(v)});
 var ch=c.rows.filter(function(t){var v=spendOf(t);if(v<100||s.lab[key(t)])return false;var a=by[t.category]||[];return a.length>=5?v>2.5*med(a):v>=200}).slice(0,5);
 if(ch.length){h+='<div class="ov-card"><div class="ov-h">Check these <span class="qm" title="Purchases much bigger than usual for their category. Mark one-offs to keep them out of your everyday figure.">?</span></div><div class="ov-sub">Bigger than usual for their category. Mark one-offs so they stay out of your everyday figure.</div>';ch.forEach(function(t){h+='<div class="ov-li"><div><b>'+escapeHtml(t.merchant||t.subTag||t.category)+'</b><span>'+fmtShortDate_((t.date||'').slice(0,10))+' · '+escapeHtml(t.category)+'</span></div><em>'+fm(spendOf(t))+'</em><span class="ov-acts"><button class="ov-lk" data-ov="one" data-k="'+escapeHtml(key(t))+'">One-off</button><button class="ov-lk" data-ov="eve" data-k="'+escapeHtml(key(t))+'">Everyday</button></span></div>'});h+='</div>'}
-h+=window.ngCard_(c.a,c.b);h+='<div class="ov-card"><div class="ov-h">History</div>';ks.slice().reverse().slice(0,8).forEach(function(q){var x=calc(q,s,all);if(x.sal<=0)return;h+='<div class="ov-hi"><span>'+lbl(q)+'</span><div class="ov-bar sm"><i class="'+(x.saved<0?'neg':'')+'" style="width:'+Math.max(0,Math.min(100,x.pct))+'%"></i></div><b class="'+(x.saved>=0?'pos':'neg')+'">'+x.pct+'%</b></div>'});h+='</div>';
+h+=window.ngCard_(c.a,c.b);h+='<div class="ov-card"><div class="ov-h">Saved per pay cycle <span class="qm" title="Share of each salary you kept after spending, one bar per pay cycle">?</span></div>';ks.slice().reverse().slice(0,8).forEach(function(q){var x=calc(q,s,all);if(x.sal<=0)return;h+='<div class="ov-hi"><span>'+lbl(q)+'</span><div class="ov-bar sm"><i class="'+(x.saved<0?'neg':'')+'" style="width:'+Math.max(0,Math.min(100,x.pct))+'%"></i></div><b class="'+(x.saved>=0?'pos':'neg')+'">'+x.pct+'%</b></div>'});h+='</div>';
 el.innerHTML=h};
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#overviewPage [data-ov]');if(!b)return;var s=st(),a=b.dataset.ov;
 if(a==='prev')s.off=(s.off||0)+1;else if(a==='next')s.off=Math.max(0,(s.off||0)-1);else if(a==='fixed')s.fixed=s.fixed?0:1;else if(a==='oneoff')s.oneoff=s.oneoff?0:1;else if(a==='showhid'){showHid=!showHid}else if(a==='tick')s.lab[b.dataset.k]=b.dataset.on==='1'?'hide':'everyday';else if(a==='one')s.lab[b.dataset.k]='oneoff';else if(a==='eve')s.lab[b.dataset.k]='everyday';
@@ -3985,8 +3994,40 @@ function renderCalYear_() {
   document.getElementById('calMonthTotals').innerHTML = `<span class="cal-month-spend">Spent RM${tot.reduce((a, b) => a + b, 0).toFixed(0)} in ${y}</span>`;
   const grid = document.getElementById('calGrid'); grid.classList.add('year');
   grid.innerHTML = tot.map((t, m) => { const rgb = t > 0 ? heatRank_(t, sorted) : null; const txt = rgb ? heatTextColor(rgb) : 'var(--muted)';
-    return `<button class="cal-month-tile" data-m="${m}" style="${rgb ? `background:rgb(${rgb.join(',')});` : ''}color:${txt}"><span class="cmt-name">${new Date(y, m, 1).toLocaleDateString('en-GB', { month: 'short' })}</span><span class="cmt-amt">${t > 0 ? 'RM' + (t >= 1000 ? (t / 1000).toFixed(1) + 'K' : t.toFixed(0)) : '—'}</span></button>`; }).join('');
+    return `<button class="cal-month-tile" data-m="${m}" style="${rgb ? `background:rgb(${rgb.join(',')});` : ''}color:${txt}"><span class="cmt-name">${new Date(y, m, 1).toLocaleDateString('en-GB', { month: 'short' })}</span><span class="cmt-amt">${t > 0 ? 'RM' + Math.round(t).toLocaleString('en-US') : '—'}</span></button>`; }).join('');
   grid.querySelectorAll('.cal-month-tile').forEach(b => { b.onclick = () => { calendarMonth = new Date(y, Number(b.dataset.m), 1); setCalView_('month'); }; });
+}
+
+function confirmImportSheet_(rows) {
+  return new Promise(function (resolve) {
+    const ds = rows.map(function (r) { return String(r.date || '').slice(0, 10); }).filter(Boolean).sort();
+    const accs = {}; let out = 0, inn = 0;
+    rows.forEach(function (r) { accs[r.account || '?'] = (accs[r.account || '?'] || 0) + 1; let f = 'out'; try { f = txnFlow(r); } catch (e) {} const a = Math.abs(Number(r.amount || 0)); if (f === 'in') inn += a; else out += a; });
+    const names = Object.keys(accs);
+    const warns = [];
+    if (names.length > 1) warns.push('Rows go to ' + names.length + ' different accounts.');
+    const today = new Date().toISOString().slice(0, 10);
+    if (ds.length && ds[ds.length - 1] > today) warns.push('Some rows are dated in the future.');
+    if (ds.length) { const first = new Date(ds[0] + 'T00:00:00'), last = new Date(ds[ds.length - 1] + 'T00:00:00'); if ((last - first) / 86400000 > 62) warns.push('This covers more than 2 months. Is it the right file?'); }
+    const money = function (n) { return 'RM' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    const fmt = function (d) { return new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+    const wrap = document.createElement('div');
+    wrap.className = 'imp-confirm';
+    wrap.innerHTML = '<div class="imp-confirm-box" role="dialog" aria-modal="true"><h3>Check before saving</h3>' +
+      '<div class="ic-row"><span>Account</span><b>' + escapeHtml(names.join(', ')) + '</b></div>' +
+      '<div class="ic-row"><span>Dates</span><b>' + (ds.length ? fmt(ds[0]) + ' – ' + fmt(ds[ds.length - 1]) : '—') + '</b></div>' +
+      '<div class="ic-row"><span>New records</span><b>' + rows.length + '</b></div>' +
+      '<div class="ic-row"><span>Money out</span><b>' + money(out) + '</b></div>' +
+      '<div class="ic-row"><span>Money in</span><b>' + money(inn) + '</b></div>' +
+      warns.map(function (w) { return '<div class="ic-warn">' + escapeHtml(w) + '</div>'; }).join('') +
+      '<div class="ic-note">Already-saved lines were left out automatically.</div>' +
+      '<div class="ic-btns"><button class="ic-back">Go back</button><button class="ic-ok">Save ' + rows.length + ' records</button></div></div>';
+    document.body.appendChild(wrap);
+    const done = function (v) { wrap.remove(); resolve(v); };
+    wrap.querySelector('.ic-back').onclick = function () { done(false); };
+    wrap.querySelector('.ic-ok').onclick = function () { done(true); };
+    wrap.onclick = function (e) { if (e.target === wrap) done(false); };
+  });
 }
 function setCalView_(v) {
   calView = v; selectedCalendarDay = null;
@@ -7409,6 +7450,7 @@ window.ngCard_ = function (a, b) {
       const o = Math.max(0, g.totalOut - g.totalIn); recv += r; owed += o;
       rows += '<div class="ov-li"><div><b>' + escapeHtml(stripMark_(g.remark)) + '</b><span>' + (o > 0.005 ? 'Still owed to you' : 'Fully paid back') + '</span></div><em>' + money(o) + '</em></div>';
     });
+    if (owed < 0.005 && recv < 0.005) return '';
     return '<div class="ov-card ng-card"><div class="ov-h">NG Elevate claim <span class="qm" title="Back pay from your previous job. It is shown here on its own and is not counted in this month\'s salary or savings.">?</span></div><div class="ov-sub">Shown on its own. Not counted in this month\'s salary or savings.</div>' +
       '<div class="ng-nums"><div><span>Received this month</span><b>' + money(recv) + '</b></div><div><span>Still owed</span><b>' + money(owed) + '</b></div></div>' + rows +
       '<button type="button" class="lock-btn" data-ngopen="1">Open in Links</button></div>';
@@ -7422,16 +7464,24 @@ window.getBackItems_ = function () { const m = {}; (typeof customTags !== 'undef
 window.addGetBack_ = async function (label, amount, due) { const id = 'gb' + Date.now().toString(36); const tag = id + '|' + String(label).replace(/\|/g, '/') + '|' + amount + '|' + (due || '') + '|open'; await callApi('addCustomTag', { category: '__getback__', subTag: tag }); customTags.push({ category: '__getback__', subTag: tag }); window.renderGetBack_(); };
 window.renderGetBack_ = function () {
   try {
-    const anchor = document.getElementById('claimsToLinks') || document.getElementById('claimsOwed'); if (!anchor) return;
-    let box = document.getElementById('getBackCard'); const items = window.getBackItems_();
-    if (!items.length) { if (box) box.remove(); return; }
-    if (!box) { box = document.createElement('div'); box.id = 'getBackCard'; box.className = 'gb-card'; anchor.insertAdjacentElement('afterend', box); }
+    const items = window.getBackItems_();
     const today = new Date().toISOString().slice(0, 10);
+    const soonD = new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
     const fmtDue = function (d) { if (!d) return 'No date set'; const dt = new Date(d + 'T00:00:00'); const s = dt.toLocaleDateString(undefined, { month: 'short', year: 'numeric' }); return (d < today ? 'Overdue since ' : 'Due ') + s; };
-    box.innerHTML = '<div class="gb-h">Money to get back</div>' + items.map(function (x) { return '<div class="gb-li"><div><b>' + escapeHtml(x.label) + '</b><span' + (x.due && x.due < today ? ' class="gb-late"' : '') + '>' + fmtDue(x.due) + '</span></div><em>RM' + x.amount.toFixed(2) + '</em><button type="button" class="lock-btn" data-gb-done="' + escapeHtml(x.id) + '">Got it back</button></div>'; }).join('');
+    const rowsHtml = function (arr) { return arr.map(function (x) { return '<div class="gb-li"><div><b>' + escapeHtml(x.label) + '</b><span' + (x.due && x.due < today ? ' class="gb-late"' : '') + '>' + fmtDue(x.due) + '</span></div><em>RM' + x.amount.toFixed(2) + '</em><button type="button" class="lock-btn" data-gb-done="' + escapeHtml(x.id) + '">Got it back</button></div>'; }).join(''); };
+    const put = function (id, anchor, html, cls) {
+      let box = document.getElementById(id);
+      if (!html) { if (box) box.remove(); return; }
+      if (!anchor) return;
+      if (!box) { box = document.createElement('div'); box.id = id; box.className = cls; anchor.insertAdjacentElement('afterend', box); }
+      box.innerHTML = html;
+    };
+    const due = items.filter(function (x) { return x.due && x.due <= soonD; });
+    put('getBackCard', document.getElementById('claimsToLinks') || document.getElementById('claimsOwed'), due.length ? '<div class="gb-h">Money to get back</div>' + rowsHtml(due) : '', 'gb-card');
+    put('getBackCommit', document.getElementById('commitList'), items.length ? '<div class="gb-h">Money to get back</div><div class="gb-sub">Deposits you get back when the commitment ends. They show on To do one month before.</div>' + rowsHtml(items) : '', 'gb-card');
   } catch (e) {}
 };
-document.addEventListener('click', async function (e) { const b = e.target.closest && e.target.closest('[data-gb-done]'); if (!b) return; const it = window.getBackItems_().find(function (x) { return x.id === b.dataset.gbDone; }); if (!it) return; b.disabled = true; const tag = it.id + '|' + it.label + '|' + it.amount + '|' + it.due + '|done'; try { await callApi('addCustomTag', { category: '__getback__', subTag: tag }); customTags.push({ category: '__getback__', subTag: tag }); } catch (er) { b.disabled = false; return; } window.renderGetBack_(); }, true);
+document.addEventListener('click', async function (e) { const b = e.target.closest && e.target.closest('[data-gb-done]'); if (!b) return; const it = window.getBackItems_().find(function (x) { return x.id === b.dataset.gbDone; }); if (!it) return; b.disabled = true; const tag = it.id + '|' + it.label + '|' + it.amount + '|' + it.due + '|done'; try { await callApi('addCustomTag', { category: '__getback__', subTag: tag }); customTags.push({ category: '__getback__', subTag: tag }); const cp_ = /carpark|parking/i.test(it.label); const dt_ = new Date().toISOString().slice(0, 10); const m_ = 'Got back: ' + it.label; await callApi('add', { row: { date: dt_, time: '', amount: Number(it.amount), category: cp_ ? 'Transport' : 'Income', subTag: cp_ ? 'Carpark deposit' : 'Refund', merchant: m_, source: 'Manual', notes: m_, type: 'Receive from Wallet', rememberMerchant: false, account: 'PBank', flow: 'in' } }); } catch (er) { b.disabled = false; return; } window.renderGetBack_(); }, true);
 (function () { const _ra = renderApp; renderApp = function () { const r = _ra.apply(this, arguments); window.renderGetBack_(); return r; }; })();
 window.addEventListener('load', function () { setTimeout(window.renderGetBack_, 1500); });
 window.openPayback_ = function (key) {
@@ -7505,8 +7555,11 @@ function renderSplitsInsights(filterRemark) {
       const openRest = rest.filter(g => !g.done), locked = rest.filter(g => g.done);
       el.innerHTML = (attention.length ? `<div class="link-section-title">Needs attention (${attention.length})</div>` + attention.map(splitGroupCardHtml).join('') : '') +
         (openRest.length ? `<div class="link-section-title">Open (${openRest.length})</div>` + openRest.map(splitGroupCardHtml).join('') : '') +
-        (locked.length ? `<div class="link-section-title">Locked (${locked.length})</div><div class="locked-list">` + locked.map(g => `<div class="locked-row" data-lk="${escapeHtml(splitGroupKey_(g.remark))}"><span>🔒 ${escapeHtml(stripMark_(g.remark))}</span><span class="lr-amt">RM${Math.abs(g.net).toFixed(0)}</span></div><div class="locked-detail" style="display:none">${splitGroupCardHtml(g)}</div>`).join('') + '</div>' : '');
+        (locked.length ? `<button type="button" class="link-section-title lk-toggle" id="lkToggle">Locked (${locked.length}) <span>${window.__lkOpen ? 'Hide' : 'Show'}</span></button><div id="lkBody" style="display:${window.__lkOpen ? '' : 'none'}"><input type="search" id="lkSearch" class="lk-search" placeholder="Search name or month, e.g. Parking or Nov" value="${escapeHtml(window.__lkQ || '')}"><div class="lk-count" id="lkCount"></div><div class="locked-list">` + locked.map(g => { const dd_ = new Date((g.lastDate || g.firstDate || '2000-01-01').slice(0, 10) + 'T00:00:00'); const q_ = (stripMark_(g.remark) + ' ' + dd_.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) + ' ' + dd_.toLocaleDateString('en-GB', { month: 'short' })).toLowerCase(); return `<div class="locked-row" data-q="${escapeHtml(q_)}" data-lk="${escapeHtml(splitGroupKey_(g.remark))}"><span>${escapeHtml(stripMark_(g.remark))}</span><span class="lr-amt">RM${Math.abs(g.net).toFixed(0)}</span></div><div class="locked-detail" style="display:none">${splitGroupCardHtml(g)}</div>`; }).join('') + '</div></div>' : '');
       el.querySelectorAll('.locked-row').forEach(r => { r.onclick = () => { const d = r.nextElementSibling; d.style.display = d.style.display === 'none' ? '' : 'none'; }; });
+      const lkT = el.querySelector('#lkToggle'), lkB = el.querySelector('#lkBody'), lkS = el.querySelector('#lkSearch');
+      const lkApply = () => { const q = (lkS.value || '').toLowerCase().trim(); window.__lkQ = lkS.value; let n = 0; el.querySelectorAll('.locked-row').forEach(r => { const ok = !q || r.dataset.q.indexOf(q) >= 0; r.style.display = ok ? '' : 'none'; if (!ok) r.nextElementSibling.style.display = 'none'; if (ok) n++; }); el.querySelector('#lkCount').textContent = q ? n + ' of ' + el.querySelectorAll('.locked-row').length + ' match' : ''; };
+      if (lkT) { lkT.onclick = () => { window.__lkOpen = !window.__lkOpen; lkB.style.display = window.__lkOpen ? '' : 'none'; lkT.querySelector('span').textContent = window.__lkOpen ? 'Hide' : 'Show'; }; lkS.oninput = lkApply; lkApply(); }
     }
   }
   updateLinksBadge_();
@@ -10329,6 +10382,7 @@ importSubmitBtn.onclick = async () => {
 
   // importStage === 'preview' -> actually commit
   if (!pendingImportRows.length) { importStatusEl.textContent = 'Nothing left to import.'; return; }
+  if (!(await confirmImportSheet_(pendingImportRows))) { importStatusEl.textContent = 'Import cancelled — nothing was saved.'; return; }
   importStatusEl.textContent = `Importing ${pendingImportRows.length} transactions…`;
   showImportLoading(`Importing ${pendingImportRows.length} transactions…`);
   importSubmitBtn.disabled = true;
