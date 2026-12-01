@@ -736,6 +736,13 @@
   #overviewPage > :not(:last-child) { grid-column: 1; }
 }
 
+
+.tb-bar button.on { background: var(--accent); color: var(--on-accent, #fff); border-color: var(--accent); }
+.tb-bulk { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--line2); margin-top: 8px; } .tb-bulk button { min-height: 36px; padding: 0 12px; border: 1px solid var(--line2); background: var(--card2); color: var(--text); border-radius: 2px; cursor: pointer; }
+@media (min-width: 900px) {
+  .link-card { padding: 10px 14px !important; } .link-card .link-cost-val { font-size: 18px !important; } .link-card .split-group-header { margin-bottom: 4px; } .link-card .link-cost { margin: 2px 0; } .link-card .split-group-summary { font-size: 12px; gap: 14px; margin: 4px 0; }
+}
+
   .imp-confirm { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 9999; display: flex; align-items: flex-end; justify-content: center; } .imp-confirm-box { background: var(--card); color: var(--text); width: 100%; max-width: 480px; border-radius: 16px 16px 0 0; padding: 20px 16px 24px; } .imp-confirm-box h3 { margin: 0 0 12px; font-size: 17px; font-weight: 600; } .ic-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; } .ic-row span { color: var(--muted); } .ic-row b { font-weight: 500; text-align: right; } .ic-warn { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--card2); border: 1px solid var(--line); font-size: 13px; } .ic-note { margin-top: 10px; font-size: 12px; color: var(--muted); } .ic-btns { display: flex; gap: 8px; margin-top: 16px; } .ic-btns button { flex: 1; min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--card2); color: var(--text); font-size: 15px; } .ic-btns .ic-ok { background: var(--accent); color: #fff; border-color: var(--accent); }
   .cal-month-tile { min-width: 0; padding: 12px 8px; } .cmt-name { font-size: 13px; font-weight: 500; } .cmt-amt { font-size: 14px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .cal-legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 11px; color: var(--muted); margin: 6px 2px 0; }
@@ -2146,7 +2153,7 @@ function renderCommitmentsCore_() {
   const section = (title, color, arr) => arr.length ? `<div class="link-section-title" style="color:${color}">${title}</div>` + arr.map(({ c, st }) => `
     <div class="commit-row" data-cid="${escapeHtml(String(c.id))}" style="border-left:4px solid ${color}">
       <div class="commit-main"><div class="commit-name">${escapeHtml(c.name)}</div>
-        <div class="commit-sub">RM${Number(c.amount).toFixed(2)} ${c.cycle === 'yearly' ? 'yearly (RM' + commitMonthly_(c).toFixed(2) + '/mo)' : 'monthly'}${st.paid ? ' · paid RM' + st.paid.toFixed(2) : ''}</div></div>
+        <div class="commit-sub">RM${Number(c.amount).toFixed(2)} ${c.cycle === 'yearly' ? 'yearly (RM' + commitMonthly_(c).toFixed(2) + '/mo)' : 'monthly'}${st.paid ? ' · paid RM' + st.paid.toFixed(2) : ''}${(function () { const ex_ = Number(c.amount) || 0; if (!st.paid || !ex_ || c.cycle === 'yearly') return ''; const ch_ = (st.paid - ex_) / ex_; if (Math.abs(ch_) <= 0.15) return ''; if (/usd/i.test((c.notes || '') + ' ' + (c.name || ''))) return ' · billed in USD, amount follows the rate'; return ' · ' + (ch_ > 0 ? '▲' : '▼') + Math.abs(ch_ * 100).toFixed(0) + '% vs usual'; })()}</div></div>
       <span class="link-chip" style="background:${st.color}33;color:${st.color}">${st.text}</span>
     </div>`).join('') : '';
   list.innerHTML = section('Fixed · must pay', '#3fae78', fixedS) + section('Flexible · can cancel', '#d9894a', flexS);
@@ -2967,7 +2974,7 @@ function renderInsightsSummary_() {
   if (near.length) lines.push(`<span style="color:#d9894a">Close to budget: ${near.map(c => escapeHtml(c) + ' RM' + (spentCat[c] || 0).toFixed(0) + '/' + bd[c]).join(', ')}.</span>`);
   const active = commitments.filter(c => c.active !== 'no' && c.active !== false);
   if (active.length) { const sts = active.map(commitStatus_); const missing = sts.filter(s => s.key === 'missing').length; lines.push(missing ? `<span style="color:#e0685c">${missing} commitment${missing === 1 ? '' : 's'} not seen yet this month.</span>` : 'All due commitments are paid or not due yet.'); }
-  el.innerHTML = `<div class="sum-card"><div class="sum-top"><div><div class="sum-l">${mName} so far</div><div class="sum-v">RM${curT.toFixed(0)}</div></div>${diff === null ? '' : `<div class="sum-d" style="color:${diff > 0 ? '#e0685c' : '#3fae78'}">${diff > 0 ? '▲' : '▼'} ${Math.abs(diff).toFixed(0)}% <span>vs same days last month</span></div>`}</div>${lines.map(l => `<div class="sum-line">${l}</div>`).join('')}</div>`;
+  el.innerHTML = `<div class="sum-card"><div class="sum-top"><div><div class="sum-l">${mName} so far</div><div class="sum-v">RM${curT.toFixed(0)}</div></div>${(diff === null || day < 8) ? '' : `<div class="sum-d" style="color:${diff > 0 ? '#e0685c' : '#3fae78'}">${diff > 0 ? '▲' : '▼'} ${Math.abs(diff).toFixed(0)}% <span>vs same days last month</span></div>`}</div>${lines.map(l => `<div class="sum-line">${l}</div>`).join('')}</div>`;
 }
 
 // ===== Suggested commitments (you confirm each one) =====
@@ -4029,7 +4036,7 @@ function heatRank_(amount, sorted) {
   const n = sorted.length;
   if (n <= 1) return HEAT_STEPS[2];
   let below = 0; for (const v of sorted) if (v < amount) below++;
-  const p = below / (n - 1);
+  const p = Math.pow(below / (n - 1), 1.5);
   return HEAT_STEPS[Math.min(4, Math.floor(p * 5))];
 }
 function heatColorForAmount(amount) {
@@ -4110,7 +4117,7 @@ function confirmImportSheet_(rows) {
   });
 }
 
-window.__tbl = { sort: 'date', dir: -1, q: '', cat: 'All', acc: 'All' };
+window.__tbl = { sort: 'date', dir: -1, q: '', cat: 'All', acc: 'All', needs: false, sel: {} };
 function pcMoney_(n) { return 'RM' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 function renderPcCards_() {
   const el = document.getElementById('pcCards'); if (!el || window.innerWidth < 900 || VIEW_ONLY) return;
@@ -4134,6 +4141,7 @@ function renderTable_() {
   const accs = Array.from(new Set(inRange.map(function (t) { return t.account; }))).sort();
   const q = S.q.toLowerCase();
   let rows = inRange.filter(function (t) {
+    if (S.needs && t.category !== 'Unsure') return false;
     if (S.cat !== 'All' && t.category !== S.cat) return false;
     if (S.acc !== 'All' && t.account !== S.acc) return false;
     if (q && ((t.merchant || '') + ' ' + (t.notes || '') + ' ' + (t.category || '') + ' ' + (t.subTag || '') + ' ' + (t.account || '')).toLowerCase().indexOf(q) < 0) return false;
@@ -4147,14 +4155,18 @@ function renderTable_() {
   const opt = function (arr, cur) { return '<option value="All">All</option>' + arr.map(function (x) { return '<option' + (x === cur ? ' selected' : '') + '>' + escapeHtml(x) + '</option>'; }).join(''); };
   const body = rows.slice(0, 400).map(function (t) {
     const f = txnFlow(t); const a = Math.abs(Number(t.amount || 0));
-    return '<tr><td>' + String(t.date).slice(0, 10) + '</td><td title="' + escapeHtml(t.merchant || '') + '">' + escapeHtml(t.merchant || '') + '</td><td><select class="txn-cat-select" data-row="' + t.row + '" data-committed="' + escapeHtml(t.category + '|' + (t.subTag || '')) + '">' + categoryOptionsHtml(t.category, t.subTag, t.account) + '</select></td><td>' + escapeHtml(t.account || '') + '</td><td class="r amount ' + (f === 'in' ? 'in' : '') + '">' + (f === 'in' ? '+' : '-') + pcMoney_(a) + '</td></tr>';
+    return '<tr><td><input type="checkbox" class="tb-ck" aria-label="Select record" data-row="' + t.row + '"' + (S.sel[t.row] ? ' checked' : '') + '></td><td>' + String(t.date).slice(0, 10) + '</td><td title="' + escapeHtml(t.merchant || '') + '">' + escapeHtml(t.merchant || '') + '</td><td><select class="txn-cat-select" data-row="' + t.row + '" data-committed="' + escapeHtml(t.category + '|' + (t.subTag || '')) + '">' + categoryOptionsHtml(t.category, t.subTag, t.account) + '</select></td><td>' + escapeHtml(t.account || '') + '</td><td class="r amount ' + (f === 'in' ? 'in' : '') + '">' + (f === 'in' ? '+' : '-') + pcMoney_(a) + '</td></tr>';
   }).join('');
-  el.innerHTML = '<div class="tb-bar"><button id="tbPrev" aria-label="Previous month">‹</button><b style="min-width:130px;text-align:center">' + escapeHtml(periodLabel_()) + '</b><button id="tbNext" aria-label="Next month">›</button><input id="tbQ" type="search" placeholder="Search name, category, account" value="' + escapeHtml(S.q) + '"><select id="tbCat" aria-label="Category">' + opt(cats, S.cat) + '</select><select id="tbAcc" aria-label="Account">' + opt(accs, S.acc) + '</select><span class="tb-sp"></span><span style="color:var(--muted);font-size:13px">' + rows.length + ' records' + (rows.length > 400 ? ' (first 400 shown)' : '') + '</span></div>' +
-    '<div class="tb-wrap"><table class="tb"><thead><tr>' + th('date', 'Date', '', '110px') + th('name', 'Name', '', 'auto') + th('cat', 'Category', '', '230px') + th('acc', 'Account', '', '120px') + th('amount', 'Amount', 'r', '140px') + '</tr></thead><tbody>' + (body || '<tr><td colspan="5" style="padding:24px;text-align:center;color:var(--muted)">No records match.</td></tr>') + '</tbody></table></div>' +
-    '<div class="tb-foot"><span>Money out ' + pcMoney_(out) + '</span><span>Money in ' + pcMoney_(inn) + '</span></div>';
+  el.innerHTML = '<div class="tb-bar"><button id="tbPrev" aria-label="Previous month">‹</button><b style="min-width:130px;text-align:center">' + escapeHtml(periodLabel_()) + '</b><button id="tbNext" aria-label="Next month">›</button><input id="tbQ" type="search" placeholder="Search name, category, account" value="' + escapeHtml(S.q) + '"><select id="tbCat" aria-label="Category">' + opt(cats, S.cat) + '</select><select id="tbAcc" aria-label="Account">' + opt(accs, S.acc) + '</select><button id="tbNeeds" class="' + (S.needs ? 'on' : '') + '">Needs category</button><span class="tb-sp"></span><span style="color:var(--muted);font-size:13px">' + rows.length + ' records' + (rows.length > 400 ? ' (first 400 shown)' : '') + '</span></div>' +
+    '<div class="tb-wrap"><table class="tb"><thead><tr><th style="width:36px;cursor:default"></th>' + th('date', 'Date', '', '110px') + th('name', 'Name', '', 'auto') + th('cat', 'Category', '', '230px') + th('acc', 'Account', '', '120px') + th('amount', 'Amount', 'r', '140px') + '</tr></thead><tbody>' + (body || '<tr><td colspan="6" style="padding:24px;text-align:center;color:var(--muted)">No records match.</td></tr>') + '</tbody></table></div>' +
+    (Object.keys(S.sel).length ? '<div class="tb-bulk"><b>' + Object.keys(S.sel).length + ' selected</b><button id="tbBulkGo">Change category</button><button id="tbBulkClear">Clear</button></div>' : '') + '<div class="tb-foot"><span>Money out ' + pcMoney_(out) + '</span><span>Money in ' + pcMoney_(inn) + '</span></div>';
   el.querySelectorAll('th[data-tbs]').forEach(function (h) { h.onclick = function () { const k = h.dataset.tbs; if (S.sort === k) S.dir = -S.dir; else { S.sort = k; S.dir = k === 'date' || k === 'amount' ? -1 : 1; } renderTable_(); }; });
   el.querySelector('#tbQ').oninput = function () { S.q = this.value; const p = this.selectionStart; renderTable_(); const n = document.getElementById('tbQ'); n.focus(); try { n.setSelectionRange(p, p); } catch (e) {} };
   el.querySelector('#tbCat').onchange = function () { S.cat = this.value; renderTable_(); };
+  el.querySelector('#tbNeeds').onclick = function () { S.needs = !S.needs; renderTable_(); };
+  el.querySelectorAll('.tb-ck').forEach(function (c) { c.onchange = function () { if (c.checked) { if (Object.keys(S.sel).length >= 30) { c.checked = false; return; } S.sel[c.dataset.row] = 1; } else delete S.sel[c.dataset.row]; renderTable_(); }; });
+  const bc_ = el.querySelector('#tbBulkClear'); if (bc_) bc_.onclick = function () { S.sel = {}; renderTable_(); };
+  const bg_ = el.querySelector('#tbBulkGo'); if (bg_) bg_.onclick = function () { const sel2 = document.createElement('select'); sel2.innerHTML = '<option value=""></option>' + CATEGORY_OPTIONS.filter(function (o) { return o.subTag !== '__new__'; }).map(function (o) { return '<option value="' + optionValue(o) + '">' + escapeHtml(o.label) + '</option>'; }).join(''); sel2.onchange = async function () { const v = sel2.value; if (!v) return; const pr = v.split('|'); const rows2 = Object.keys(S.sel).map(Number); S.sel = {}; for (const r of rows2) { try { await callApi('updateCategory', { row: r, category: pr[0], subTag: pr[1] || '' }); } catch (e) {} } renderTable_(); }; openCatSheet_(sel2, null, null); };
   el.querySelector('#tbAcc').onchange = function () { S.acc = this.value; renderTable_(); };
   el.querySelector('#tbPrev').onclick = function () { document.getElementById('calPrev').click(); renderTable_(); };
   el.querySelector('#tbNext').onclick = function () { document.getElementById('calNext').click(); renderTable_(); };
@@ -4976,7 +4988,7 @@ function renderReviewList() {
   // refreshPendingReloadSync() (called from renderApp() before this runs).
   // Each entry is { row, txn, awaiting } — awaiting is which account's
   // matching leg hasn't shown up yet (see internalSyncGaps()).
-  const awaitingSync = pendingReloadSyncCache.slice()
+  const awaitingSync = pendingReloadSyncCache.filter(function (e_) { const t0 = e_.txn || {}; if (!/card reload/i.test((t0.merchant || '') + ' ' + (t0.subTag || '')) && t0.subTag !== 'Card Reload') return true; return !allTxns.some(function (o) { return o.row !== t0.row && o.account === t0.account && Number(o.amount) === Number(t0.amount) && o.flow !== t0.flow && (o.subTag === 'Card Reload' || /reload/i.test(o.type || '')) && Math.abs(new Date(o.date) - new Date(t0.date)) <= 7 * 864e5; }); })
     .sort((a, b) => (a.txn.date || '').localeCompare(b.txn.date || ''));
 
   const badge = document.getElementById('reviewTabBadge');
@@ -7635,7 +7647,7 @@ window.renderGetBack_ = function () {
     put('getBackCommit', document.getElementById('commitList'), items.length ? '<div class="gb-h">Money to get back</div><div class="gb-sub">Deposits you get back when the commitment ends. They show on To do one month before.</div>' + rowsHtml(items) : '', 'gb-card');
   } catch (e) {}
 };
-document.addEventListener('click', async function (e) { const b = e.target.closest && e.target.closest('[data-gb-done]'); if (!b) return; const it = window.getBackItems_().find(function (x) { return x.id === b.dataset.gbDone; }); if (!it) return; b.disabled = true; const tag = it.id + '|' + it.label + '|' + it.amount + '|' + it.due + '|done'; try { await callApi('addCustomTag', { category: '__getback__', subTag: tag }); customTags.push({ category: '__getback__', subTag: tag }); const cp_ = /carpark|parking/i.test(it.label); const dt_ = new Date().toISOString().slice(0, 10); const m_ = 'Got back: ' + it.label; await callApi('add', { row: { date: dt_, time: '', amount: Number(it.amount), category: cp_ ? 'Transport' : 'Income', subTag: cp_ ? 'Carpark deposit' : 'Refund', merchant: m_, source: 'Manual', notes: m_, type: 'Receive from Wallet', rememberMerchant: false, account: 'PBank', flow: 'in' } }); } catch (er) { b.disabled = false; return; } window.renderGetBack_(); }, true);
+document.addEventListener('click', async function (e) { const b = e.target.closest && e.target.closest('[data-gb-done]'); if (!b) return; const it = window.getBackItems_().find(function (x) { return x.id === b.dataset.gbDone; }); if (!it) return; b.disabled = true; const tag = it.id + '|' + it.label + '|' + it.amount + '|' + it.due + '|done'; try { await callApi('addCustomTag', { category: '__getback__', subTag: tag }); customTags.push({ category: '__getback__', subTag: tag }); const cp_ = /carpark|parking/i.test(it.label); const dt_ = new Date().toISOString().slice(0, 10); const m_ = 'Got back: ' + it.label; await callApi('add', { row: { date: dt_, time: '', amount: Number(it.amount), category: cp_ ? 'Vehicle' : 'Income', subTag: cp_ ? 'Carpark deposit' : 'Refund', merchant: m_, source: 'Manual', notes: m_, type: 'Receive from Wallet', rememberMerchant: false, account: 'PBank', flow: 'in' } }); } catch (er) { b.disabled = false; return; } window.renderGetBack_(); }, true);
 (function () { const _ra = renderApp; renderApp = function () { const r = _ra.apply(this, arguments); window.renderGetBack_(); return r; }; })();
 window.addEventListener('load', function () { setTimeout(window.renderGetBack_, 1500); });
 window.openPayback_ = function (key) {
