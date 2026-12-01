@@ -711,6 +711,31 @@
   .tb th { border-bottom: 1px solid var(--text); }
 }
 
+
+.ck { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; background: #3fae78; } .ck-warn { background: #d9894a; }
+.owed-card.ck-card { border-left: 0.5px solid var(--line2); background: var(--card); } .ck-card .owed-title { color: var(--text); font-weight: 500; }
+.bud-row { background: var(--card) !important; } .bud-row .link-bar-fill { background: var(--c) !important; } .bud-row input { min-width: 96px; }
+.sum-l, #comingUp * { text-transform: none !important; letter-spacing: 0 !important; }
+.cal-grid .cal-day { filter: saturate(.8); }
+.cal-day-panel-head span:first-child, .cal-day-panel-head span:last-child { color: var(--text) !important; } .cal-account-header, .cal-account-header span { color: var(--muted) !important; border-color: var(--line) !important; }
+#staleBanner { font-size: 11px !important; padding: 4px 10px !important; box-shadow: none !important; opacity: .9; }
+@media (min-width: 900px) {
+  #staleBanner { left: 16px !important; right: auto !important; bottom: 16px !important; transform: none !important; max-width: 200px !important; }
+  #mainPage > #calDayPanel { grid-column: 2; grid-row: 3; }
+  .txn2 { display: grid !important; grid-template-columns: minmax(0, 1fr) 200px 120px 32px; column-gap: 12px; align-items: center; padding-top: 8px !important; padding-bottom: 8px !important; }
+  .txn2 > .txn-top, .txn2 > .txn-top > .txn-top-r { display: contents; }
+  .txn2 .merchant { grid-column: 1; grid-row: 1; min-width: 0; } .txn2 > .meta { grid-column: 1; grid-row: 2; margin: 0; }
+  .txn2 > .txn-bottom { grid-column: 2; grid-row: 1 / span 2; min-width: 0; }
+  .txn2 .amount { grid-column: 3; grid-row: 1 / span 2; text-align: right; } .txn2 .txn-more { grid-column: 4; grid-row: 1 / span 2; }
+  .txn2 > :not(.txn-top):not(.meta):not(.txn-bottom) { grid-column: 1 / -1; }
+  .txn2 select.txn-cat-select { min-height: 34px; padding: 0 10px; font-size: 13px; }
+  .day-header > :last-child, .cal-day-panel-head span:last-child { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  #insightsTab { max-width: 1040px; }
+  #overviewPage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; align-items: start; }
+  #overviewPage > .ov-card:last-child { grid-column: 2; grid-row: 1 / span 4; }
+  #overviewPage > :not(:last-child) { grid-column: 1; }
+}
+
   .imp-confirm { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 9999; display: flex; align-items: flex-end; justify-content: center; } .imp-confirm-box { background: var(--card); color: var(--text); width: 100%; max-width: 480px; border-radius: 16px 16px 0 0; padding: 20px 16px 24px; } .imp-confirm-box h3 { margin: 0 0 12px; font-size: 17px; font-weight: 600; } .ic-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; } .ic-row span { color: var(--muted); } .ic-row b { font-weight: 500; text-align: right; } .ic-warn { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--card2); border: 1px solid var(--line); font-size: 13px; } .ic-note { margin-top: 10px; font-size: 12px; color: var(--muted); } .ic-btns { display: flex; gap: 8px; margin-top: 16px; } .ic-btns button { flex: 1; min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--card2); color: var(--text); font-size: 15px; } .ic-btns .ic-ok { background: var(--accent); color: #fff; border-color: var(--accent); }
   .cal-month-tile { min-width: 0; padding: 12px 8px; } .cmt-name { font-size: 13px; font-weight: 500; } .cmt-amt { font-size: 14px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .cal-legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 11px; color: var(--muted); margin: 6px 2px 0; }
@@ -877,8 +902,8 @@ body.theme-ice .stick-bar { background: #0f2230; }
 .sp-spin { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line2); border-top-color: var(--accent); animation: spSpin .8s linear infinite; display: inline-block; }
 @keyframes spSpin { to { transform: rotate(360deg); } }
 .name-preview { font-size: 13px; color: var(--accent); margin-top: 6px; min-height: 18px; }
-.bud-row { border-left: 0 !important; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 18%, var(--card)), var(--card) 75%) !important; border: 0.5px solid var(--line2); }
-.bud-row .link-bar-fill { background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 55%, #ffffff)) !important; }
+.bud-row { border-left: 0 !important; background: var(--card) !important; border: 0.5px solid var(--line2); }
+.bud-row .link-bar-fill { background: var(--c) !important; }
 
 .stick-bar { z-index: 15 !important; }
 .sheet-inner { border-top: 0 !important; border-radius: 0 !important; }
@@ -2382,7 +2407,8 @@ function openCatSheet_(sel, keepLabel, totals) {
   const curCat = (opts.find(o => o.cur) || { v: '' }).v.split('|')[0];
   const ov = document.createElement('div');
   ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100000;display:flex;align-items:flex-end;justify-content:center;padding:10px';
-  const choose = v => { ov.remove(); sel.value = v; sel.dispatchEvent(new Event('change', { bubbles: true })); };
+  const choose = v => { ov.remove(); if (v && ![...sel.options].some(o => o.value === v)) { const op_ = document.createElement('option'); op_.value = v; sel.appendChild(op_); } sel.value = v; sel.dispatchEvent(new Event('change', { bubbles: true })); };
+  ov.addEventListener('click', e => { const a_ = e.target.closest && e.target.closest('[data-allc]'); if (a_) choose(a_.dataset.allc); });
   let grpSel = null;
   const groupStep_ = () => {
     const gs = CAT_GROUPS_.filter(g => order.some(c => grpOf_(c) === g.n));
@@ -2390,7 +2416,7 @@ function openCatSheet_(sel, keepLabel, totals) {
       <div style="font-weight:700;margin-bottom:10px">Pick a category</div>
       <input id="csQ" placeholder="Search category" style="width:100%;height:42px;border-radius:12px;border:1px solid var(--line2);background:var(--card2);color:var(--text);padding:0 12px;font-size:16px;margin-bottom:10px">
       <div id="csRes"></div>
-      ${keep ? '<button data-keep="1" style="width:100%;padding:12px;margin-bottom:10px;border-radius:12px;border:0;background:var(--card2);color:inherit">' + (keepLabel || 'Keep as it is') + '</button>' : ''}
+      ${keep ? '<button data-keep="1" style="border:0;background:none;color:var(--accent);padding:2px 0 10px;font-size:14px;text-align:left;cursor:pointer">' + (keepLabel || 'Keep as it is') + '</button>' : ''}
       <div id="csGrid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
       ${gs.map((g, i) => `<button data-g="${i}" style="text-align:left;padding:14px 12px;min-height:84px;border-radius:14px;border:1px solid var(--line2);background:var(--card2);color:var(--text)"><div style="font-weight:600;font-size:15px"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${g.col};margin-right:7px"></span>${g.n}</div><div style="font-size:12px;color:var(--muted);margin-top:5px;line-height:1.35">${g.d}</div></button>`).join('')}
       </div>
@@ -2409,8 +2435,8 @@ function openCatSheet_(sel, keepLabel, totals) {
     };
   };
   const step1 = () => {
-    if (!grpSel && order.length > 6) { groupStep_(); return; }
     step1c();
+    { const bx_ = ov.firstElementChild, qi_ = document.createElement('input'); qi_.placeholder = 'Search category'; qi_.setAttribute('aria-label', 'Search category'); qi_.style.cssText = 'width:100%;height:40px;border-radius:10px;border:1px solid var(--line2);background:var(--card2);color:var(--text);padding:0 12px;font-size:15px;margin:0 0 10px'; const ttl_ = bx_.firstElementChild; ttl_.insertAdjacentElement('afterend', qi_); qi_.oninput = () => { const q = qi_.value.trim().toLowerCase(); bx_.querySelectorAll('[data-c]').forEach(b => { b.style.display = !q || b.dataset.c.toLowerCase().indexOf(q) >= 0 ? '' : 'none'; }); }; }
     if (grpSel) {
       const box = ov.firstElementChild, bk = document.createElement('button');
       bk.textContent = '\u2039 All groups';
@@ -2422,9 +2448,9 @@ function openCatSheet_(sel, keepLabel, totals) {
   const step1c = () => {
     ov.innerHTML = `<div style="background:var(--card);color:var(--text);border-radius:16px;padding:14px;max-width:440px;width:100%;max-height:80vh;overflow:auto">
       <div style="font-weight:700;margin-bottom:8px">Pick a category${totals ? ' <span style="font-weight:400;color:var(--muted);font-size:12px">· ' + escapeHtml(periodLabel_()) + '</span>' : ''}</div>
-      ${keep ? '<button data-keep="1" style="width:100%;padding:10px;margin-bottom:8px;border-radius:10px;border:0;background:var(--card2);color:inherit">' + (keepLabel || 'Keep as it is') + '</button>' : ''}
+      ${keep ? '<button data-keep="1" style="border:0;background:none;color:var(--accent);padding:2px 0 10px;font-size:14px;text-align:left;cursor:pointer">' + (keepLabel || 'Keep as it is') + '</button>' : ''}
       <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
-      ${order.filter(c => !grpSel || grpOf_(c) === grpSel).map(c => `<button data-c="${escapeHtml(c)}" style="text-align:left;padding:11px 12px;border-radius:10px;border:0;border-left:4px solid ${colorFor(c)};background:color-mix(in srgb, ${colorFor(c)} ${c === curCat ? 30 : 12}%, var(--card2));color:var(--text);font-weight:600;font-size:14px">${escapeHtml(c)}${groups[c].length > 1 ? ' <span style="color:var(--muted)">›</span>' : ''}${totals ? `<div style="font-size:11px;font-weight:400;color:var(--muted)">${totals[c] ? 'RM' + totals[c].toFixed(0) : '—'}${(calView === 'month' && budgets_()[c]) ? ' / ' + budgets_()[c] : ''}</div>${(calView === 'month' && budgets_()[c]) ? `<div style="height:4px;background:var(--line);border-radius:2px;margin-top:4px"><div style="height:4px;border-radius:2px;width:${Math.min(100, (totals[c] || 0) / budgets_()[c] * 100)}%;background:${budgetBarColor_((totals[c] || 0) / budgets_()[c] * 100)}"></div></div>` : ''}` : ''}</button>`).join('')}</div>
+      ${order.filter(c => !grpSel || grpOf_(c) === grpSel).map(c => `<button data-c="${escapeHtml(c)}" style="text-align:left;padding:11px 12px;border-radius:10px;border:0;border:1px solid ${c === curCat ? 'var(--accent)' : 'var(--line)'};background:var(--card2);color:var(--text);font-weight:500;font-size:14px"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${colorFor(c)};margin-right:8px"></i>${escapeHtml(c)}${groups[c].length > 1 ? ' <span style="color:var(--muted)">›</span>' : ''}${totals ? `<div style="font-size:11px;font-weight:400;color:var(--muted)">${totals[c] ? 'RM' + totals[c].toFixed(0) : '—'}${(calView === 'month' && budgets_()[c]) ? ' / ' + budgets_()[c] : ''}</div>${(calView === 'month' && budgets_()[c]) ? `<div style="height:4px;background:var(--line);border-radius:2px;margin-top:4px"><div style="height:4px;border-radius:2px;width:${Math.min(100, (totals[c] || 0) / budgets_()[c] * 100)}%;background:${budgetBarColor_((totals[c] || 0) / budgets_()[c] * 100)}"></div></div>` : ''}` : ''}</button>`).join('')}</div>
       <button data-x="1" style="width:100%;margin-top:10px;padding:9px;border-radius:10px;border:0;background:var(--card2);color:var(--text)">Cancel</button></div>`;
     ov.querySelectorAll('[data-c]').forEach(b => { b.onclick = () => { const g = groups[b.dataset.c]; if (g.length === 1) choose(g[0].v); else step2(b.dataset.c); }; });
     const k = ov.querySelector('[data-keep]'); if (k) k.onclick = () => choose('');
@@ -2433,7 +2459,8 @@ function openCatSheet_(sel, keepLabel, totals) {
   const step2 = c => {
     const col = colorFor(c);
     ov.innerHTML = `<div style="background:var(--card);color:var(--text);border-radius:16px;padding:14px;max-width:440px;width:100%;max-height:80vh;overflow:auto">
-      <div style="font-weight:700;margin-bottom:8px;color:${col}">${escapeHtml(c)} · pick a type</div>
+      <div style="font-weight:600;margin-bottom:8px"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${col};margin-right:8px"></i>${escapeHtml(c)} · pick a type</div>
+      ${totals ? '<button data-allc="' + escapeHtml(c) + '|" style="display:block;width:100%;text-align:left;padding:11px 12px;margin-bottom:6px;border-radius:10px;border:1px solid var(--accent);background:var(--card2);color:var(--text);font-weight:500">All ' + escapeHtml(c) + '</button>' : ''}
       ${groups[c].map((o, i) => { const sub = o.l.indexOf(' · ') >= 0 ? o.l.split(' · ').slice(1).join(' · ') : o.l + ' (general)'; return `<button data-i="${i}" style="display:block;width:100%;text-align:left;padding:11px 12px;margin-bottom:6px;border-radius:10px;border:0;border-left:4px solid ${col};background:color-mix(in srgb, ${col} ${o.cur ? 28 : 10}%, var(--card2));color:var(--text)">${escapeHtml(sub)}</button>`; }).join('')}
       <div style="display:flex;gap:8px;margin-top:6px"><button data-back="1" style="flex:1;padding:9px;border-radius:10px;border:0;background:var(--card2);color:var(--text)">‹ Back</button><button data-x="1" style="flex:1;padding:9px;border-radius:10px;border:0;background:var(--card2);color:var(--text)">Cancel</button></div></div>`;
     ov.querySelectorAll('[data-i]').forEach(b => { b.onclick = () => choose(groups[c][Number(b.dataset.i)].v); });
@@ -3060,7 +3087,9 @@ function renderMonthEnd_() {
   const missing = commitments.filter(c => c.active !== 'no' && c.active !== false).map(commitStatus_).filter(s => s.key === 'missing').length;
   const bal = balanceAlerts.length;
   const rows = [['Nothing left as Unsure', unsure], ['Grab dates confirmed', dates], ['Transfers have a name', others], ['Claims paid back', claims], ['Commitments seen this month', missing], ['Balances match', bal]];
-  el.innerHTML = `<div class="owed-card" style="border-left-color:#4a8be8;background:color-mix(in srgb,#4a8be8 12%,var(--card))"><div class="owed-title" style="color:#4a8be8">${d <= 3 ? 'New month — last month checklist' : 'Month-end checklist'}</div>${rows.map(([t, n]) => `<div class="owed-row"><span>${n ? '⚠️' : '✅'} ${t}</span><b>${n ? n + ' to fix' : ''}</b></div>`).join('')}</div>`;
+  const bad_ = rows.filter(([t, n]) => n);
+  const ttl_ = d <= 3 ? 'Last month checklist' : 'Month-end checklist';
+  el.innerHTML = '<div class="owed-card ck-card"><div class="owed-title">' + ttl_ + (bad_.length ? '' : ' · all clear') + '</div>' + (bad_.length ? rows.map(([t, n]) => '<div class="owed-row"><span><i class="ck ' + (n ? 'ck-warn' : 'ck-ok') + '"></i>' + t + '</span><b>' + (n ? n + ' to fix' : '') + '</b></div>').join('') : '') + '</div>';
 }
 
 // ===== Weekly backup card (History) =====
@@ -3432,7 +3461,7 @@ async function loadData() {
     const c = readDataCache_();
     if (c) {
       window.__staleData = true;
-      setStaleBanner_('Showing saved data from ' + new Date(c.cachedAt || Date.now()).toLocaleString() + '. Updating…');
+      setStaleBanner_('Updating…');
       try { await loadDataCore_(c); } catch (e) {}
     }
   }
@@ -4132,6 +4161,28 @@ function renderTable_() {
   try { attachCatSelectHandlers(); } catch (e) {}
 }
 (function () { const _ra2 = renderApp; renderApp = function () { const r = _ra2.apply(this, arguments); try { renderPcCards_(); if (activePage === 'table') renderTable_(); } catch (e) {} return r; }; const _rc2 = renderCalendar; renderCalendar = function () { const r = _rc2.apply(this, arguments); try { renderPcCards_(); } catch (e) {} return r; }; window.addEventListener('resize', function () { renderPcCards_(); }); window.addEventListener('load', function () { setTimeout(renderPcCards_, 1800); }); })();
+
+function placeDayPanel_() {
+  const p = document.getElementById('calDayPanel'), mp = document.getElementById('mainPage'), cp = document.getElementById('calendarPage'), g = document.getElementById('calGrid');
+  if (!p || !mp || !cp) return;
+  if (window.innerWidth >= 900) { if (p.parentNode !== mp) mp.appendChild(p); }
+  else if (p.parentNode !== cp) { if (g && g.parentNode === cp) cp.insertBefore(p, g.nextSibling); else cp.appendChild(p); }
+}
+function tidyTodo_() {
+  [['reviewList', 'review'], ['awaitingSyncList', 'awaitingSyncSectionLabel'], ['unsureList', 'unsureSectionLabel']].forEach(function (pr) {
+    const l = document.getElementById(pr[0]); if (!l) return;
+    const empty = !l.textContent.trim() || /^\s*Nothing/i.test(l.textContent);
+    l.style.display = empty ? 'none' : '';
+    let lab = document.getElementById(pr[1]);
+    if (pr[1] === 'review') { lab = l.previousElementSibling; }
+    if (lab) lab.style.display = empty ? 'none' : '';
+  });
+  let all_ = ['reviewList', 'awaitingSyncList', 'unsureList'].every(function (id) { const e = document.getElementById(id); return e && e.style.display === 'none'; });
+  let nt_ = document.getElementById('todoClear'); const pg_ = document.getElementById('reviewPage');
+  if (all_ && pg_) { if (!nt_) { nt_ = document.createElement('div'); nt_.id = 'todoClear'; nt_.style.cssText = 'color:var(--muted);font-size:14px;padding:16px 2px'; nt_.textContent = 'Nothing to do right now.'; pg_.appendChild(nt_); } }
+  else if (nt_) nt_.remove();
+}
+(function () { const _rc3 = renderCalendar; renderCalendar = function () { const r = _rc3.apply(this, arguments); try { placeDayPanel_(); } catch (e) {} return r; }; const _ra3 = renderApp; renderApp = function () { const r = _ra3.apply(this, arguments); try { placeDayPanel_(); tidyTodo_(); } catch (e) {} return r; }; const _sp = switchPage; switchPage = function (pg) { const r = _sp.apply(this, arguments); try { setTimeout(tidyTodo_, 60); } catch (e) {} return r; }; window.addEventListener('resize', function () { placeDayPanel_(); }); window.addEventListener('load', function () { placeDayPanel_(); setTimeout(placeDayPanel_, 1500); }); placeDayPanel_(); })();
 function setCalView_(v) {
   calView = v; selectedCalendarDay = null;
   document.querySelectorAll('#calViewSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
