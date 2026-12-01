@@ -669,6 +669,38 @@
   .owed-row { align-items: center; flex-wrap: wrap; gap: 6px; } .owed-wait { color: var(--muted); font-size: 12px; }
   #calGrid.cal-grid.year { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px; } #calGrid.year .cal-month-tile { aspect-ratio: auto; min-height: 64px; justify-content: center; }
   #getBackCommit { margin: 12px 0; } .gb-sub { font-size: 12px; color: var(--muted); margin: 2px 0 8px; line-height: 1.4; }
+  
+.pc-cards, #tableTabBtn { display: none; }
+@media (min-width: 900px) {
+  #app { max-width: 1240px !important; width: 100% !important; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; }
+  #tableTabBtn { display: inline-flex; }
+  .pc-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0 0 16px; }
+  .pc-card { background: var(--card2); border-radius: 12px; padding: 12px 14px; min-width: 0; }
+  .pc-card small { display: block; font-size: 12px; color: var(--muted); }
+  .pc-card b { display: block; font-size: 20px; font-weight: 600; margin-top: 2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pc-card b.pos { color: #3fae6a; } .pc-card b.neg { color: #d9604c; }
+  #mainPage { display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 20px; align-items: start; }
+  #mainPage > #comingUp { grid-column: 1 / -1; }
+  #mainPage > #calendarPage { grid-column: 1; grid-row: 2 / span 2; position: sticky; top: 12px; margin-bottom: 0 !important; }
+  #mainPage > #stickBar { grid-column: 2; grid-row: 2; position: static !important; }
+  #mainPage > #mainBrowse { grid-column: 2; grid-row: 3; }
+  #insightsTab, #historyPage, #reviewPage { max-width: 880px; margin-left: auto; margin-right: auto; }
+  #tablePage { padding-bottom: 80px; }
+  .tb-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .tb-bar select, .tb-bar input { min-height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--card2); color: var(--text); padding: 0 10px; font-size: 14px; }
+  .tb-bar input { min-width: 220px; } .tb-bar .tb-sp { flex: 1; }
+  .tb-bar button { min-height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--card2); color: var(--text); padding: 0 14px; font-size: 14px; cursor: pointer; }
+  .tb-wrap { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .tb { width: 100%; border-collapse: collapse; font-size: 14px; table-layout: fixed; }
+  .tb th { text-align: left; font-weight: 500; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--card); cursor: pointer; user-select: none; }
+  .tb td { padding: 6px 12px; border-bottom: 1px solid var(--line); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tb tr:hover td { background: var(--card2); }
+  .tb .r { text-align: right; font-variant-numeric: tabular-nums; }
+  .tb .in { color: #3fae6a; }
+  .tb select.txn-cat-select { width: 100%; min-height: 34px; }
+  .tb-foot { display: flex; justify-content: flex-end; gap: 20px; padding: 10px 12px; font-size: 14px; color: var(--muted); }
+}
+
   .imp-confirm { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 9999; display: flex; align-items: flex-end; justify-content: center; } .imp-confirm-box { background: var(--card); color: var(--text); width: 100%; max-width: 480px; border-radius: 16px 16px 0 0; padding: 20px 16px 24px; } .imp-confirm-box h3 { margin: 0 0 12px; font-size: 17px; font-weight: 600; } .ic-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; } .ic-row span { color: var(--muted); } .ic-row b { font-weight: 500; text-align: right; } .ic-warn { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--card2); border: 1px solid var(--line); font-size: 13px; } .ic-note { margin-top: 10px; font-size: 12px; color: var(--muted); } .ic-btns { display: flex; gap: 8px; margin-top: 16px; } .ic-btns button { flex: 1; min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--card2); color: var(--text); font-size: 15px; } .ic-btns .ic-ok { background: var(--accent); color: #fff; border-color: var(--accent); }
   .cal-month-tile { min-width: 0; padding: 12px 8px; } .cmt-name { font-size: 13px; font-weight: 500; } .cmt-amt { font-size: 14px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .cal-legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 11px; color: var(--muted); margin: 6px 2px 0; }
@@ -992,10 +1024,12 @@ html,body{overflow-x:clip;max-width:100%}.cal-grid{grid-template-columns:repeat(
       <button class="page-tab active" data-page="main" style="--tc:#4a8be8">Main</button>
       <button class="page-tab" data-page="insights" style="--tc:#8d6fe0">Insights</button>
       <button class="page-tab" data-page="history" style="--tc:#2fa7a1">History</button>
+      <button class="page-tab" data-page="table" id="tableTabBtn" style="--tc:#5a9a6a">Table</button>
       <button class="page-tab" data-page="review" style="--tc:#d9894a">To do<span class="tab-badge" id="reviewTabBadge" style="display:none;"></span></button>
     </div>
   </header>
 
+  <div id="pcCards" class="pc-cards"></div>
   <div id="mainPage">
     <div id="comingUp"></div>
     <div id="calendarPage" style="margin-bottom:14px;">
@@ -1203,6 +1237,7 @@ html,body{overflow-x:clip;max-width:100%}.cal-grid{grid-template-columns:repeat(
     <div class="history-list" id="historyList"><div class="empty">Loading…</div></div>
   </div>
 
+  <div id="tablePage" style="display:none"></div>
   <div id="reviewPage" style="display:none;">
     <!-- Summary of the batch you just imported — everything here already
          auto-categorized fine (Food/Toll/Parking/etc) and needs no action,
@@ -3872,6 +3907,9 @@ function switchPage(page) {
   document.getElementById('insightsTab').style.display = page === 'insights' ? '' : 'none';
   document.getElementById('historyPage').style.display = page === 'history' ? '' : 'none';
   document.getElementById('reviewPage').style.display = page === 'review' ? '' : 'none';
+  document.getElementById('tablePage').style.display = page === 'table' ? '' : 'none';
+  document.getElementById('pcCards').style.display = (page === 'main' || page === 'table') ? '' : 'none';
+  if (page === 'table') renderTable_();
   if (page === 'insights') switchInsightsSub(insightsSubPage);
   if (page === 'history') { renderHistory(); renderCashCard_(); renderBackupCard_(); }
   if (page === 'review') renderReviewList();
@@ -4029,6 +4067,58 @@ function confirmImportSheet_(rows) {
     wrap.onclick = function (e) { if (e.target === wrap) done(false); };
   });
 }
+
+window.__tbl = { sort: 'date', dir: -1, q: '', cat: 'All', acc: 'All' };
+function pcMoney_(n) { return 'RM' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function renderPcCards_() {
+  const el = document.getElementById('pcCards'); if (!el || window.innerWidth < 900 || VIEW_ONLY) return;
+  try {
+    const [from, to] = calRange_();
+    const spent = Object.values(periodCatTotals_()).reduce(function (a, b) { return a + b; }, 0);
+    let earned = 0;
+    allTxns.forEach(function (t) { if (!t.date || t.date < from || t.date > to || t.category !== 'Income') return; if (activeAccountFilter !== 'All' && t.account !== activeAccountFilter) return; if (txnFlow(t) === 'in') earned += Number(t.amount || 0); });
+    const owed = outstandingClaims_().reduce(function (a, g) { return a + (g.totalOut - g.totalIn); }, 0);
+    const gb = window.getBackItems_ ? window.getBackItems_().reduce(function (a, x) { return a + x.amount; }, 0) : 0;
+    const net = earned - spent;
+    const c = function (l, v, cls) { return '<div class="pc-card"><small>' + l + '</small><b class="amount ' + (cls || '') + '">' + v + '</b></div>'; };
+    el.innerHTML = c('Spent · ' + periodLabel_(), pcMoney_(spent)) + c('Earned', pcMoney_(earned), 'pos') + c('Left after spending', (net < 0 ? '-' : '') + pcMoney_(Math.abs(net)), net < 0 ? 'neg' : 'pos') + c('Owed to you', pcMoney_(owed)) + c('Money to get back', pcMoney_(gb));
+  } catch (e) {}
+}
+function renderTable_() {
+  const el = document.getElementById('tablePage'); if (!el) return;
+  const S = window.__tbl; const [from, to] = calRange_();
+  const inRange = allTxns.filter(function (t) { return t.date && t.date >= from && t.date <= to; });
+  const cats = Array.from(new Set(inRange.map(function (t) { return t.category; }))).sort();
+  const accs = Array.from(new Set(inRange.map(function (t) { return t.account; }))).sort();
+  const q = S.q.toLowerCase();
+  let rows = inRange.filter(function (t) {
+    if (S.cat !== 'All' && t.category !== S.cat) return false;
+    if (S.acc !== 'All' && t.account !== S.acc) return false;
+    if (q && ((t.merchant || '') + ' ' + (t.notes || '') + ' ' + (t.category || '') + ' ' + (t.subTag || '') + ' ' + (t.account || '')).toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+  const val = function (t) { if (S.sort === 'amount') return Number(t.amount || 0); if (S.sort === 'name') return (t.merchant || '').toLowerCase(); if (S.sort === 'cat') return (t.category + t.subTag).toLowerCase(); if (S.sort === 'acc') return (t.account || '').toLowerCase(); return String(t.date) + String(t.time || ''); };
+  rows.sort(function (a, b) { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : 0) * S.dir; });
+  let out = 0, inn = 0;
+  rows.forEach(function (t) { const a = Math.abs(Number(t.amount || 0)); if (txnFlow(t) === 'in') inn += a; else if (!NON_SPEND_CATEGORIES.includes(t.category)) out += a; });
+  const th = function (k, l, cls, w) { return '<th data-tbs="' + k + '" class="' + (cls || '') + '" style="width:' + w + '">' + l + (S.sort === k ? (S.dir < 0 ? ' ↓' : ' ↑') : '') + '</th>'; };
+  const opt = function (arr, cur) { return '<option value="All">All</option>' + arr.map(function (x) { return '<option' + (x === cur ? ' selected' : '') + '>' + escapeHtml(x) + '</option>'; }).join(''); };
+  const body = rows.slice(0, 400).map(function (t) {
+    const f = txnFlow(t); const a = Math.abs(Number(t.amount || 0));
+    return '<tr><td>' + String(t.date).slice(0, 10) + '</td><td title="' + escapeHtml(t.merchant || '') + '">' + escapeHtml(t.merchant || '') + '</td><td><select class="txn-cat-select" data-row="' + t.row + '" data-committed="' + escapeHtml(t.category + '|' + (t.subTag || '')) + '">' + categoryOptionsHtml(t.category, t.subTag, t.account) + '</select></td><td>' + escapeHtml(t.account || '') + '</td><td class="r amount ' + (f === 'in' ? 'in' : '') + '">' + (f === 'in' ? '+' : '-') + pcMoney_(a) + '</td></tr>';
+  }).join('');
+  el.innerHTML = '<div class="tb-bar"><button id="tbPrev" aria-label="Previous month">‹</button><b style="min-width:130px;text-align:center">' + escapeHtml(periodLabel_()) + '</b><button id="tbNext" aria-label="Next month">›</button><input id="tbQ" type="search" placeholder="Search name, category, account" value="' + escapeHtml(S.q) + '"><select id="tbCat" aria-label="Category">' + opt(cats, S.cat) + '</select><select id="tbAcc" aria-label="Account">' + opt(accs, S.acc) + '</select><span class="tb-sp"></span><span style="color:var(--muted);font-size:13px">' + rows.length + ' records' + (rows.length > 400 ? ' (first 400 shown)' : '') + '</span></div>' +
+    '<div class="tb-wrap"><table class="tb"><thead><tr>' + th('date', 'Date', '', '110px') + th('name', 'Name', '', 'auto') + th('cat', 'Category', '', '230px') + th('acc', 'Account', '', '120px') + th('amount', 'Amount', 'r', '140px') + '</tr></thead><tbody>' + (body || '<tr><td colspan="5" style="padding:24px;text-align:center;color:var(--muted)">No records match.</td></tr>') + '</tbody></table></div>' +
+    '<div class="tb-foot"><span>Money out ' + pcMoney_(out) + '</span><span>Money in ' + pcMoney_(inn) + '</span></div>';
+  el.querySelectorAll('th[data-tbs]').forEach(function (h) { h.onclick = function () { const k = h.dataset.tbs; if (S.sort === k) S.dir = -S.dir; else { S.sort = k; S.dir = k === 'date' || k === 'amount' ? -1 : 1; } renderTable_(); }; });
+  el.querySelector('#tbQ').oninput = function () { S.q = this.value; const p = this.selectionStart; renderTable_(); const n = document.getElementById('tbQ'); n.focus(); try { n.setSelectionRange(p, p); } catch (e) {} };
+  el.querySelector('#tbCat').onchange = function () { S.cat = this.value; renderTable_(); };
+  el.querySelector('#tbAcc').onchange = function () { S.acc = this.value; renderTable_(); };
+  el.querySelector('#tbPrev').onclick = function () { document.getElementById('calPrev').click(); renderTable_(); };
+  el.querySelector('#tbNext').onclick = function () { document.getElementById('calNext').click(); renderTable_(); };
+  try { attachCatSelectHandlers(); } catch (e) {}
+}
+(function () { const _ra2 = renderApp; renderApp = function () { const r = _ra2.apply(this, arguments); try { renderPcCards_(); if (activePage === 'table') renderTable_(); } catch (e) {} return r; }; const _rc2 = renderCalendar; renderCalendar = function () { const r = _rc2.apply(this, arguments); try { renderPcCards_(); } catch (e) {} return r; }; window.addEventListener('resize', function () { renderPcCards_(); }); window.addEventListener('load', function () { setTimeout(renderPcCards_, 1800); }); })();
 function setCalView_(v) {
   calView = v; selectedCalendarDay = null;
   document.querySelectorAll('#calViewSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
