@@ -701,6 +701,16 @@
   .tb-foot { display: flex; justify-content: flex-end; gap: 20px; padding: 10px 12px; font-size: 14px; color: var(--muted); }
 }
 
+  
+@media (min-width: 900px) {
+  .pc-card, .tb-wrap, .tb-bar select, .tb-bar input, .tb-bar button, .cal-day, .cal-month-tile, .soft-chip, .txn2, .owed-card, .gb-card, .box { border-radius: 2px !important; }
+  .pc-card { background: transparent; border: 1px solid var(--line2); }
+  .pc-card b, .tb .r, .amount, .cmt-amt, .lr-amt { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .page-tab { border-radius: 0 !important; background: transparent !important; border: 0 !important; border-bottom: 2px solid transparent !important; color: var(--muted); }
+  #pageTabs .page-tab.active { color: var(--text) !important; border-bottom-color: var(--accent) !important; background: transparent !important; }
+  .tb th { border-bottom: 1px solid var(--text); }
+}
+
   .imp-confirm { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 9999; display: flex; align-items: flex-end; justify-content: center; } .imp-confirm-box { background: var(--card); color: var(--text); width: 100%; max-width: 480px; border-radius: 16px 16px 0 0; padding: 20px 16px 24px; } .imp-confirm-box h3 { margin: 0 0 12px; font-size: 17px; font-weight: 600; } .ic-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; } .ic-row span { color: var(--muted); } .ic-row b { font-weight: 500; text-align: right; } .ic-warn { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--card2); border: 1px solid var(--line); font-size: 13px; } .ic-note { margin-top: 10px; font-size: 12px; color: var(--muted); } .ic-btns { display: flex; gap: 8px; margin-top: 16px; } .ic-btns button { flex: 1; min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--card2); color: var(--text); font-size: 15px; } .ic-btns .ic-ok { background: var(--accent); color: #fff; border-color: var(--accent); }
   .cal-month-tile { min-width: 0; padding: 12px 8px; } .cmt-name { font-size: 13px; font-weight: 500; } .cmt-amt { font-size: 14px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .cal-legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 11px; color: var(--muted); margin: 6px 2px 0; }
@@ -832,6 +842,8 @@
 html.theme-navy, body.theme-navy { --bg:#0a1020; --card:#111a30; --card2:#16213d; --line:#1f2c4d; --line2:#2b3c66; --accent:#4a90e2; --text:#e8edf7; --muted:#8a97b2; --on-accent:#ffffff; }
 html.theme-ice, body.theme-ice { --bg:#0f2230; --card:#163040; --card2:#1b3a4b; --line:#27495a; --line2:#34606f; --accent:#7fd6e6; --text:#e8f1f5; --muted:#8fa9b6; --on-accent:#0a2330; }
 html.theme-milk, body.theme-milk { --bg:#f6f3ec; --card:#ffffff; --card2:#efebe2; --line:#e6e2d8; --line2:#d6d1c4; --accent:#3d6b4f; --text:#232a26; --muted:#7a8079; --on-accent:#ffffff; }
+html.theme-forest, body.theme-forest { --bg:#141816; --card:#1b211e; --card2:#212925; --line:#2c3631; --line2:#3a4841; --accent:#4fb286; --text:#e8ece9; --muted:#98a39d; --on-accent:#06150e; }
+body.theme-forest { background: #141816; }
 body.theme-ice { background: linear-gradient(160deg,#16303f 0%,#0f2230 45%,#0a1722 100%) fixed; }
 body.theme-navy { background: linear-gradient(180deg,#0a1020,#0d1630) fixed; }
 .theme-ice .card, .theme-ice .txn { border: 0.5px solid rgba(160,220,235,.22); }
@@ -2696,10 +2708,11 @@ function renderCashCard_() {
 const THEMES_ = [
   { id: 'ice', n: 'Ice glass', sw: 'linear-gradient(135deg,#16303f,#7fd6e6)', meta: '#0f2230' },
   { id: 'milk', n: 'Milk white', sw: 'linear-gradient(135deg,#f6f3ec,#3d6b4f)', meta: '#f6f3ec' },
-  { id: 'navy', n: 'Dark navy', sw: 'linear-gradient(135deg,#0a1020,#4a90e2)', meta: '#0a1020' }
+  { id: 'navy', n: 'Dark navy', sw: 'linear-gradient(135deg,#0a1020,#4a90e2)', meta: '#0a1020' },
+  { id: 'forest', n: 'Charcoal green', sw: 'linear-gradient(135deg,#141816,#4fb286)', meta: '#141816' }
 ];
 function themeId_() {
-  let t = null; try { t = localStorage.getItem('theme2'); if (!t) t = localStorage.getItem('theme') === 'light' ? 'milk' : 'ice'; } catch (e) {}
+  let t = null; try { t = localStorage.getItem('theme2'); if (!t) t = localStorage.getItem('theme') === 'light' ? 'milk' : (window.innerWidth >= 900 ? 'milk' : 'ice'); } catch (e) {}
   return THEMES_.some(x => x.id === t) ? t : 'ice';
 }
 function applyTheme_() {
