@@ -955,6 +955,14 @@ html,body{overflow-x:clip;max-width:100%}.cal-grid{grid-template-columns:repeat(
   .pb-top { display:inline-flex; align-items:center; gap:8px; }
   .pb-plus { width:44px; height:44px; margin:-10px -8px -10px 0; border-radius:50%; border:0; background:var(--text); color:var(--card); display:inline-flex; align-items:center; justify-content:center; flex:none; }
   .pb-plus .ic { width:20px; height:20px; }
+  .imp-ov [data-il-pick] { display:flex !important; align-items:center !important; gap:12px; height:auto !important; min-height:48px; padding:8px 12px !important; }
+  .imp-ov [data-il-pick] span:last-child { white-space:nowrap; flex:none; font-variant-numeric:tabular-nums; }
+  .imp-ov [data-il-pick] span:first-child { min-width:0; overflow-wrap:anywhere; }
+  .gb-card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin:0 0 12px; }
+  .gb-h { font-size:15px; font-weight:500; margin-bottom:6px; }
+  .gb-li { display:flex; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--line); flex-wrap:wrap; }
+  .gb-li > div { flex:1; min-width:140px; } .gb-li b { display:block; font-weight:500; } .gb-li span { font-size:12px; color:var(--muted); } .gb-li .gb-late { color:#e0685c; }
+  .gb-li em { font-style:normal; font-variant-numeric:tabular-nums; font-weight:500; }
 </style>
 </head>
 <body>
@@ -1509,9 +1517,10 @@ const CATEGORY_RULES = [
     'SPE', 'KESAS', 'LDP', 'MEX', 'BESRAYA', 'SUKE', 'SMART',
     'PLAZA LOKE YEW', 'AWAN BESAR', 'PUCHONG SELATAN', 'SG RAMAL',
     'SALAK SELATAN', 'PETALING JAYA', 'ALAM DAMAI', 'BUKIT TERATAI',
-    'AMPANG', 'SUNWAY', 'DAMANSARA', 'PANTAI DALAM', 'PUCHONG BARAT'
+    'AMPANG', 'SUNWAY', 'DAMANSARA', 'PANTAI DALAM', 'PUCHONG BARAT',
+    'JPP', 'JAMBATAN PULAU PINANG', 'PLUS -', 'ALOR SETAR SELATAN', 'ALOR SETAR UTARA'
   ] },
-  { category: 'Transport', subTag: 'Parking', keywords: ['PARKING', 'CARPARK', 'CAR PARK'] },
+  { category: 'Transport', subTag: 'Parking', keywords: ['PARKING', 'CARPARK', 'CAR PARK', 'FEDERAL INTERNATIONAL'] },
   // 'PSS' = Petronas Smart/Service Station — the merchant code banks print
   // for Petronas station card terminals (e.g. "PSS-PUCHONG JAYA MY"),
   // distinct from the "PETRONAS" text that only shows up in some statement
@@ -1558,7 +1567,7 @@ const CATEGORY_RULES = [
   { category: 'Food', keywords: [
     'KOPITIAM', 'RESTORAN', 'RESTAURANT', 'MIXED RICE', 'KITCHEN',
     'BURGER', 'RAMEN', 'CHAGEE', 'LAUK', 'BUN', 'THONG KEE', 'YCS',
-    'CAFE', 'MAKAN', 'CIKTA', 'SUSHI'
+    'CAFE', 'MAKAN', 'CIKTA', 'SUSHI', 'CURRYMEE', 'CURRY MEE', 'MCDONALD', 'MCDANISH'
   ] },
   { category: 'Entertainment', keywords: ['CTRL PLAY', 'CINEMA', 'GSC', 'TGV', 'LIBRARY', 'PC BANG', 'CYBERCAFE', 'ZAIKO'] },
   { category: 'Subscriptions', subTag: 'Streaming', keywords: ['NETFLIX', 'SPOTIFY', 'DISNEY', 'YOUTUBE'] },
@@ -3669,9 +3678,29 @@ async function applyImportLinks_(links) {
       .sort(function (a, b) { return (a.opp - b.opp) || (a.d - b.d) || (b.x.amount - a.x.amount); }).slice(0, 6).map(function (o) { return o.x; });
   }
   function pretty(s) { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > 28 ? s.slice(0, 28).trim() : s; }
+  window.candsFor_ = function (r, q) {
+    q = String(q || '').trim().toLowerCase();
+    if (q) {
+      const num = parseFloat(q.replace(/[^0-9.]/g, ''));
+      return (allTxnsRaw || []).filter(function (x) { const hay = ((x.merchant || '') + ' ' + (x.subTag || '') + ' ' + (x.category || '') + ' ' + (x.remark || '') + ' ' + String(x.date || '').slice(0, 10)).toLowerCase(); return hay.indexOf(q) >= 0 || (!isNaN(num) && num > 0 && Math.abs(Number(x.amount) - num) < 0.005); }).sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); }).slice(0, 12);
+    }
+    const base = nearby(r);
+    if (txnFlow(r) === 'in') {
+      const cl = [];
+      outstandingClaims_().forEach(function (g) { const x = g.txns.filter(function (t) { return txnFlow(t) === 'out'; }).sort(function (a, b) { return Number(b.amount) - Number(a.amount); })[0]; if (x) { const c = Object.assign({}, x); c._claimRemark = stripMark_(g.remark); c.merchant = 'Owed: ' + c._claimRemark; c.amount = g.totalOut - g.totalIn; cl.push(c); } });
+      return cl.concat(base).slice(0, 12);
+    }
+    return base;
+  };
+  window.recentLinkNames_ = function () {
+    const seen = [], gs = remarkGroups().slice().sort(function (a, b) { return String(b.lastDate).localeCompare(String(a.lastDate)); });
+    gs.forEach(function (g) { const n = stripMark_(g.remark).replace(/\s*\(\d{1,2} \w{3}\).*$/, '').trim(); if (n && seen.indexOf(n) < 0 && seen.length < 6) seen.push(n); });
+    return seen.length ? '<div class="imp-l">Recent names</div><div style="margin:4px 0 8px">' + seen.map(function (n) { return '<button type="button" class="imp-b" style="width:auto;margin:0 6px 6px 0" data-il-name="' + escapeHtml(n) + '">' + escapeHtml(n) + '</button>'; }).join('') + '</div>' : '';
+  };
   function openImportLink_(idx) {
     const r = pendingImportRows[idx]; if (!r) return;
-    const cands = nearby(r); let pick = -1, mode = 'split';
+    let cands = window.candsFor_(r, ''), pick = -1, mode = 'split'; window.__ilQ = '';
+    window.__ilRedraw = function (qq) { const n = ov.querySelector('#ilName'); const keep = n ? n.value : ''; window.__ilQ = qq; cands = window.candsFor_(r, qq); pick = -1; draw(); const n2 = ov.querySelector('#ilName'); if (n2 && keep) n2.value = keep; };
     const ov = document.createElement('div');
     ov.className = 'imp-ov';
     function draw() {
@@ -3680,9 +3709,9 @@ async function applyImportLinks_(links) {
       const modes = [['split', 'Shared with someone'], ['claim', 'Someone pays me back'], ['note', 'Just a label']];
       ov.innerHTML = '<div class="imp-box"><div class="imp-n" style="margin:0 0 4px">Link this row</div><div class="imp-l" style="margin-bottom:10px">' + escapeHtml(pretty(r.merchant)) + ' · ' + fmtD(r.date) + ' · RM' + Number(r.amount).toFixed(2) + '</div>' +
         '<div class="imp-l">What is it?</div><div style="margin:4px 0 10px">' + modes.map(function (m) { return '<button class="imp-b' + (mode === m[0] ? ' main' : '') + '" style="margin:0 6px 6px 0;width:auto" data-il-mode="' + m[0] + '">' + m[1] + '</button>'; }).join('') + '</div>' +
-        '<div class="imp-l">Link with this record (optional)</div><div style="margin:4px 0 10px">' +
+        '<div class="imp-l">Link with this record (optional)</div><input id="ilSearch" class="imp-in" type="text" placeholder="Search name, amount or date" value="' + escapeHtml(window.__ilQ || '') + '" style="margin:4px 0 6px"><div style="margin:4px 0 10px">' +
         (cands.length ? cands.map(function (x, k) { const used = !!x.remark; return '<button class="imp-b" style="display:flex;justify-content:space-between;gap:8px;width:100%;margin:0 0 6px;text-align:left' + (pick === k ? ';border-color:var(--accent)' : '') + '" data-il-pick="' + k + '"' + (used ? ' title="Already linked"' : '') + '><span>' + escapeHtml(pretty(x.merchant || x.subTag || x.category)) + ' · ' + fmtD(x.date) + (used ? ' · linked' : '') + '</span><span>' + (txnFlow(x) === 'in' ? '+' : '-') + 'RM' + Number(x.amount).toFixed(2) + '</span></button>'; }).join('') : '<div class="imp-l">No records found within 4 days.</div>') + '</div>' +
-        '<div class="imp-l">Name</div><input id="ilName" class="imp-in" type="text" value="' + escapeHtml(nm) + '" placeholder="e.g. Thong Kee">' +
+        window.recentLinkNames_() + '<div class="imp-l">Name</div><input id="ilName" class="imp-in" type="text" value="' + escapeHtml(nm) + '" placeholder="e.g. Thong Kee">' +
         '<label class="imp-l" style="display:flex;gap:8px;align-items:center;min-height:44px"><input id="ilSet" type="checkbox"' + (settled ? ' checked' : '') + '> Already settled</label>' +
         '<div style="display:flex;gap:8px;justify-content:flex-end"><button class="imp-b" data-il="cancel">Cancel</button><button class="imp-b main" style="width:auto" data-il="save">Save link</button></div><div id="ilErr" class="imp-l" style="color:#d4695c;min-height:18px"></div></div>';
     }
@@ -3690,16 +3719,16 @@ async function applyImportLinks_(links) {
     ov.addEventListener('click', function (e) {
       const b = e.target.closest('button'); if (!b) { if (e.target === ov) ov.remove(); return; }
       if (b.dataset.ilMode) { const n = ov.querySelector('#ilName').value; mode = b.dataset.ilMode; draw(); ov.querySelector('#ilName').value = n; return; }
-      if (b.dataset.ilPick !== undefined) { const k = Number(b.dataset.ilPick); if (cands[k].remark) { ov.querySelector('#ilErr').textContent = 'That record already has a link.'; return; } pick = k; const n = ov.querySelector('#ilName').value; draw(); ov.querySelector('#ilName').value = n || pretty(cands[k].merchant || cands[k].subTag || cands[k].category); return; }
+      if (b.dataset.ilPick !== undefined) { const k = Number(b.dataset.ilPick); if (cands[k].remark) { ov.querySelector('#ilErr').textContent = 'That record already has a link.'; return; } pick = k; const n = ov.querySelector('#ilName').value; draw(); ov.querySelector('#ilName').value = n || (cands[k]._claimRemark || pretty(cands[k].merchant || cands[k].subTag || cands[k].category)); return; }
       if (b.dataset.il === 'cancel') { ov.remove(); return; }
       if (b.dataset.il === 'save') {
         const name = ov.querySelector('#ilName').value.trim();
         if (!name) { ov.querySelector('#ilErr').textContent = 'Enter a name for this link.'; return; }
         const settled = ov.querySelector('#ilSet').checked;
         const dt = pick >= 0 ? cands[pick].date : r.date;
-        const remark = name + ' (' + fmtD(dt) + ')' + (mode === 'note' ? '' : ' ' + mode + (settled ? ' ✓' : ''));
+        const remark = (pick >= 0 && cands[pick]._claimRemark) ? (cands[pick]._claimRemark + (settled ? ' ✓' : '')) : (name + ' (' + fmtD(dt) + ')' + (mode === 'note' ? '' : ' ' + mode + (settled ? ' ✓' : '')));
         r.remark = remark;
-        const tgt = pick >= 0 ? { date: cands[pick].date, amount: cands[pick].amount, merchant: cands[pick].merchant || '', account: cands[pick].account } : null;
+        const tgt = (pick >= 0 && !cands[pick]._claimRemark) ? { date: cands[pick].date, amount: cands[pick].amount, merchant: cands[pick].merchant || '', account: cands[pick].account } : null;
         Object.defineProperty(r, '__link', { value: tgt ? { target: tgt } : null, enumerable: false, writable: true, configurable: true });
         ov.remove(); renderImportPreview();
       }
@@ -7235,6 +7264,7 @@ const LINK_LABELS = { split: 'Split', claim: 'Claim', note: 'Note' };
 function linkStatus_(g) {
   const owed = g.totalOut - g.totalIn;
   if (g.kind === 'claim') {
+    if (g.totalOut < 0.005 && g.totalIn > 0) return { text: 'Waiting for expenses', cls: 'warn' };
     if (owed <= 0.005) return { text: 'Claimed', cls: 'ok' };
     if (g.totalIn > 0) return { text: 'Partly claimed', cls: 'warn' };
     return { text: 'Not claimed yet', cls: 'warn' };
@@ -7385,6 +7415,25 @@ window.ngCard_ = function (a, b) {
   } catch (e) { return ''; }
 };
 document.addEventListener('click', function (e) { const b = e.target.closest && e.target.closest('[data-ngopen]'); if (!b) return; switchInsightsSub('splits'); const c = document.querySelector('#linksChips [data-filter=claim]'); if (c) c.click(); }, true);
+window.txnFingerprint_ = function (t) { const o = String(t._origDate || t.postedDate || t.date || '').slice(0, 10); return [o, t.time || '', Number(t.amount || 0).toFixed(2), String(t.merchant || '').toUpperCase().replace(/\s+/g, ' ').trim(), String(t.type || '').trim().toLowerCase(), t.account || 'TNG'].join('|'); };
+document.addEventListener('click', function (e) { const b = e.target.closest && e.target.closest('[data-il-name]'); if (!b) return; const ov = b.closest('.imp-ov'); const i = ov && ov.querySelector('#ilName'); if (i) i.value = b.dataset.ilName; }, true);
+document.addEventListener('change', function (e) { if (e.target && e.target.id === 'ilSearch' && window.__ilRedraw) window.__ilRedraw(e.target.value); }, true);
+window.getBackItems_ = function () { const m = {}; (typeof customTags !== 'undefined' ? customTags : []).forEach(function (t) { if (t.category !== '__getback__') return; const p = String(t.subTag).split('|'); if (p.length >= 5) m[p[0]] = { id: p[0], label: p[1], amount: Number(p[2]) || 0, due: p[3], status: p[4] }; }); return Object.keys(m).map(function (k) { return m[k]; }).filter(function (x) { return x.status !== 'done'; }); };
+window.addGetBack_ = async function (label, amount, due) { const id = 'gb' + Date.now().toString(36); const tag = id + '|' + String(label).replace(/\|/g, '/') + '|' + amount + '|' + (due || '') + '|open'; await callApi('addCustomTag', { category: '__getback__', subTag: tag }); customTags.push({ category: '__getback__', subTag: tag }); window.renderGetBack_(); };
+window.renderGetBack_ = function () {
+  try {
+    const anchor = document.getElementById('claimsToLinks') || document.getElementById('claimsOwed'); if (!anchor) return;
+    let box = document.getElementById('getBackCard'); const items = window.getBackItems_();
+    if (!items.length) { if (box) box.remove(); return; }
+    if (!box) { box = document.createElement('div'); box.id = 'getBackCard'; box.className = 'gb-card'; anchor.insertAdjacentElement('afterend', box); }
+    const today = new Date().toISOString().slice(0, 10);
+    const fmtDue = function (d) { if (!d) return 'No date set'; const dt = new Date(d + 'T00:00:00'); const s = dt.toLocaleDateString(undefined, { month: 'short', year: 'numeric' }); return (d < today ? 'Overdue since ' : 'Due ') + s; };
+    box.innerHTML = '<div class="gb-h">Money to get back</div>' + items.map(function (x) { return '<div class="gb-li"><div><b>' + escapeHtml(x.label) + '</b><span' + (x.due && x.due < today ? ' class="gb-late"' : '') + '>' + fmtDue(x.due) + '</span></div><em>RM' + x.amount.toFixed(2) + '</em><button type="button" class="lock-btn" data-gb-done="' + escapeHtml(x.id) + '">Got it back</button></div>'; }).join('');
+  } catch (e) {}
+};
+document.addEventListener('click', async function (e) { const b = e.target.closest && e.target.closest('[data-gb-done]'); if (!b) return; const it = window.getBackItems_().find(function (x) { return x.id === b.dataset.gbDone; }); if (!it) return; b.disabled = true; const tag = it.id + '|' + it.label + '|' + it.amount + '|' + it.due + '|done'; try { await callApi('addCustomTag', { category: '__getback__', subTag: tag }); customTags.push({ category: '__getback__', subTag: tag }); } catch (er) { b.disabled = false; return; } window.renderGetBack_(); }, true);
+(function () { const _ra = renderApp; renderApp = function () { const r = _ra.apply(this, arguments); window.renderGetBack_(); return r; }; })();
+window.addEventListener('load', function () { setTimeout(window.renderGetBack_, 1500); });
 window.openPayback_ = function (key) {
   const g = remarkGroups().find(function (x) { return splitGroupKey_(x.remark) === key; });
   if (!g) return;
@@ -9876,10 +9925,14 @@ function importRowsMatch(a, b) {
     (a.postedDate && b.postedDate && a.postedDate === b.postedDate);
   const sameAmount = Math.abs(Number(a.amount || 0) - Number(b.amount || 0)) < 0.005;
   // v14: a received-from-wallet row can sit a day or two off the statement date (the app moves it to the day you paid). Same person + same amount within 3 days = same payment, so a re-import is not added twice.
-  if (sameAccount && sameAmount && !sameDate && Number(a.amount || 0) >= 5 && txnFlow(a) === 'in' && txnFlow(b) === 'in' &&
+  if (sameAccount && sameAmount && !sameDate && Number(a.amount || 0) >= 1 && txnFlow(a) === 'in' && txnFlow(b) === 'in' &&
       /receive from wallet/i.test(String(a.type || '')) && String(a.type || '').trim().toLowerCase() === String(b.type || '').trim().toLowerCase() &&
       importRowContext(a) && importRowContext(a) === importRowContext(b) &&
       Math.abs((new Date(a.date + 'T00:00:00') - new Date(b.date + 'T00:00:00')) / 864e5) <= 3) return true;
+  if (sameAccount && sameAmount && String(a.type || '').trim().toLowerCase() === String(b.type || '').trim().toLowerCase() && importRowContext(a) && importRowContext(a) === importRowContext(b)) {
+    const oa = String(a._origDate || '').slice(0, 10), ob = String(b._origDate || '').slice(0, 10), da = String(a.date || '').slice(0, 10), db = String(b.date || '').slice(0, 10);
+    if ((oa && oa === db) || (ob && ob === da) || (oa && oa === ob)) return true;
+  }
   if (!sameAccount || !sameDate || !sameAmount) return false;
   if (isReloadishImportRow(a) && isReloadishImportRow(b)) return true;
   // PBank's raw statement "Type" code (DUITNOW QR DR, DEP-ECP, etc.) is the
