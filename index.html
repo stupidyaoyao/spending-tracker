@@ -1734,7 +1734,6 @@ const CATEGORY_OPTIONS = [
   { category: 'Savings & Investment', subTag: 'Invest', label: 'Savings & Investment' },
   { category: 'Income', subTag: 'Salary', label: 'Income · Salary' },
   { category: 'Income', subTag: 'Interest', label: 'Income · Interest' },
-  { category: 'Income', subTag: 'Claim Paid Back', label: 'Income · Claim paid back' },
   { category: 'Income', subTag: 'Other', label: 'Income · Other' },
   // Card Reload (eWallet top-up from a bank card) and TNG Card Top-up
   // (physical card top-up — see Code.gs renameCardTopUps() for how the two
@@ -3074,10 +3073,11 @@ function renderComingUp_() {
     const st = commitStatus_(c);
     if (st.key === 'paid' || st.key === 'later' || st.key === 'missing') return;
     const diff = (Number(c.dueDay) || 1) - today;
-    if (diff >= 0 && diff <= 7) items.push({ c, diff });
+    if (diff >= -10 && diff <= 7) items.push({ c, diff });
   });
   items.sort((a, b) => a.diff - b.diff);
-  el.innerHTML = items.length ? `<div class="coming"><span class="coming-l">Coming up</span>${items.map(x => `<span class="coming-i">${escapeHtml(x.c.name)} <b>RM${Number(x.c.amount).toFixed(0)}</b> · ${x.diff === 0 ? 'today' : x.diff === 1 ? 'tomorrow' : 'in ' + x.diff + ' days'}</span>`).join('')}</div>` : '';
+  if (items.length && !window.__remindShown && typeof showMenu_ === 'function' && !window.__staleData) { window.__remindShown = true; setTimeout(function () { showMenu_('Payments to remember', items.map(function (x) { return { label: x.c.name + ' · RM' + Number(x.c.amount).toFixed(2), desc: x.diff < 0 ? 'Overdue by ' + (-x.diff) + ' days' : x.diff === 0 ? 'Due today' : x.diff === 1 ? 'Due tomorrow' : 'Due in ' + x.diff + ' days', color: x.diff < 0 ? '#d4574a' : '#d98a2b', run: function () {} }; }).concat([{ label: 'Got it', desc: '', color: '#8a97b2', run: function () {} }])); }, 1200); }
+  el.innerHTML = items.length ? `<div class="coming"><span class="coming-l">Coming up</span>${items.map(x => `<span class="coming-i">${escapeHtml(x.c.name)} <b>RM${Number(x.c.amount).toFixed(0)}</b> · ${x.diff < 0 ? 'overdue ' + (-x.diff) + 'd' : x.diff === 0 ? 'today' : x.diff === 1 ? 'tomorrow' : 'in ' + x.diff + ' days'}</span>`).join('')}</div>` : '';
 }
 
 // ===== Month-end checklist =====
@@ -3701,7 +3701,7 @@ var ks=[],k=sk[0];while(k<=cur){ks.push(k);k=ad(k,1)}
 var off=Math.min(Math.max(s.off||0,0),ks.length-1),sel=ks[ks.length-1-off],c=calc(sel,s,all),pk=ad(sel,-1),p=ks.indexOf(pk)>=0?calc(pk,s,all):null;
 var h='<div class="ov-card"><div class="ov-sw"><button class="ov-nav" data-ov="prev"'+(off>=ks.length-1?' disabled':'')+' aria-label="Earlier cycle">&#9664;</button><div class="ov-sw-t"><b>'+lbl(sel)+'</b><span>'+(sel===cur?'In progress':'Salary cycle')+'</span></div><button class="ov-nav" data-ov="next"'+(off<=0?' disabled':'')+' aria-label="Later cycle">&#9654;</button></div>';
 if(c.sal<=0){h+='<div class="ov-note">Salary not in yet for this cycle. Spending so far: <b>'+fm(c.spent)+'</b></div>'}
-else{h+='<div class="ov-big"><span class="ov-lab">'+(c.saved>=0?'Saved':'Overspent')+'</span><span class="ov-fig '+(c.saved>=0?'pos':'neg')+'">'+fm(Math.abs(c.saved))+'</span><span class="ov-pct">'+c.pct+'% of salary</span></div>';
+else{h+='<div class="ov-big"><span class="ov-lab">'+(c.saved>=0?'Saved':'Overspent')+'</span><span class="ov-fig '+(c.saved>=0?'pos':'neg')+'">'+fm(Math.abs(c.saved))+'</span><span class="ov-pct" title="Saved is your salary minus what you spent, shown as a share of your salary. Fixed bills and one-offs count only when you switch them on below.">'+c.pct+'% of salary</span></div>';
 var w=Math.max(0,Math.min(100,c.sal?c.spent/c.sal*100:0));h+='<div class="ov-bar"><i style="width:'+w+'%"></i></div><div class="ov-row"><span>Salary</span><b>'+fm(c.sal)+'</b></div><div class="ov-row"><span>Spent</span><b>'+fm(c.spent)+'</b></div>';
 if(p&&p.sal>0){var dd=c.spent-p.spent;h+='<div class="ov-vs">'+(Math.abs(dd)<1?'Same spending as':fm(Math.abs(dd))+(dd<0?' less than':' more than'))+' previous cycle ('+(p.pct==null?'-':p.pct+'% saved')+')</div>'}}
 h+='</div>';
@@ -7610,6 +7610,7 @@ window.ngCard_ = function (a, b) {
     const money = function (n) { return 'RM' + Number(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
     const gs = linkGroups_().filter(function (g) { return g.kind === 'claim' && /previous job|ng elevate/i.test(stripMark_(g.remark)); });
     if (!gs.length) return '';
+    if (gs.every(function (g) { return g.txns.every(function (t) { return isDoneRemark_(t.remark); }); })) return '';
     let recv = 0, owed = 0, rows = '';
     gs.forEach(function (g) {
       let r = 0; g.txns.forEach(function (t) { const d = String(t.date || '').slice(0, 10); if (txnFlow(t) === 'in' && d >= a && d <= b) r += Number(t.amount || 0); });
