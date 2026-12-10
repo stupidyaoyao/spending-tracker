@@ -924,6 +924,81 @@
   .safe-line.bad { border-color: rgba(192,83,74,.6); background: rgba(192,83,74,.08); } .safe-line.bad .sl-r { color: #c0534a; }
   .safe-line .sl-r { color: var(--muted); font-size: 12px; }
 
+
+  /* v37 bills redesign */
+  #commitStill, .bills-r { display: none !important; }
+  #billsGrid { display: block !important; }
+  #billsGrid::before { content: "Manage bills"; display: block; font-weight: 600; font-size: 16px; margin: 8px 0 12px; color: var(--text); }
+  #billsNew { --bn-green:#2f7a4c; --bn-green-bg:#dcefe2; --bn-amber:#8a5a0c; --bn-amber-bg:#f8e6bf; --bn-blue:#245a85; --bn-blue-bg:#d9e8f5; --bn-purple:#5d3f8a; --bn-purple-bg:#e6dcf3; --bn-teal:#1f6f6a; --bn-teal-bg:#d5ecea; --bn-rose:#94384a; --bn-rose-bg:#f5dde2; --bn-red:#a83e33; --bn-red-bg:#f6dcd7; --bn-grey:#ebe6db; margin-bottom: 20px; color: #23251f; }
+  #billsNew .bn-num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #billsNew .bn-goal { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-radius: 14px; padding: 12px 16px; background: var(--bn-green-bg); color: var(--bn-green); margin-bottom: 12px; font-size: 13px; }
+  #billsNew .bn-goal.bad { background: var(--bn-red-bg); color: var(--bn-red); border: 1px solid #e3aaa1; }
+  #billsNew .bn-goal-b { font: inherit; font-size: 16px; font-weight: 600; color: #23251f; background: transparent; border: 0; border-bottom: 1px dashed currentColor; padding: 0; cursor: pointer; min-height: 32px; }
+  #billsNew .bn-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+  #billsNew .bn-sum div { border-radius: 12px; padding: 12px 4px; color: #fff; text-align: center; min-width: 0; }
+  #billsNew .bn-sum small { display: block; font-size: 11px; opacity: .92; }
+  #billsNew .bn-sum b { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; font-size: 20px; white-space: nowrap; }
+  #billsNew .t-green { background: #3d6b4f; } #billsNew .t-blue { background: #245a85; } #billsNew .t-amber { background: #a76f12; }
+  #billsNew .bn-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  #billsNew .bn-sec { border-radius: 16px; overflow: hidden; border: 1px solid #e4ded1; }
+  #billsNew .bn-sec .hd { padding: 12px 16px; display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; font-size: 16px; }
+  #billsNew .bn-sec .hd span { font-weight: 400; font-size: 13px; color: #5f5d54; }
+  #billsNew .bn-sec .bd { padding: 12px 16px; }
+  #billsNew .bn-sec.bills .hd { background: var(--bn-amber-bg); color: var(--bn-amber); } #billsNew .bn-sec.bills .bd { background: #fffaf0; }
+  #billsNew .bn-sec.env .hd { background: var(--bn-teal-bg); color: var(--bn-teal); } #billsNew .bn-sec.env .bd { background: #f7fbfa; }
+  #billsNew .bn-strip { position: relative; height: 64px; margin: 0 12px 8px; }
+  #billsNew .bn-strip .tr { position: absolute; left: 0; right: 0; top: 30px; height: 6px; border-radius: 3px; background: var(--bn-grey); }
+  #billsNew .bn-strip .dn { position: absolute; left: 0; top: 30px; height: 6px; border-radius: 3px; background: var(--bn-green); }
+  #billsNew .bn-strip .td { position: absolute; top: 12px; height: 22px; width: 2px; background: #23251f; }
+  #billsNew .bn-strip .d { position: absolute; top: 21px; transform: translateX(-50%); text-align: center; }
+  #billsNew .bn-strip .d i { display: block; width: 20px; height: 20px; border-radius: 50%; margin: 0 auto; border: 3px solid #fffaf0; background: var(--bn-blue); }
+  #billsNew .bn-strip .d.paid i { background: var(--bn-green); } #billsNew .bn-strip .d.today i { background: #d99a2b; } #billsNew .bn-strip .d.late i { background: var(--bn-red); }
+  #billsNew .bn-strip .d span { display: block; font-size: 11px; color: #5f5d54; white-space: nowrap; margin-top: 4px; }
+  #billsNew .bn-it { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 12px; border-radius: 8px; margin-bottom: 8px; background: var(--bn-blue-bg); }
+  #billsNew .bn-it.today { background: var(--bn-amber-bg); } #billsNew .bn-it.paid { background: var(--bn-green-bg); } #billsNew .bn-it.late { background: var(--bn-red-bg); }
+  #billsNew .bn-dt { text-align: center; border-radius: 8px; padding: 4px 0; font-weight: 600; line-height: 1.1; background: #fff; font-size: 16px; }
+  #billsNew .bn-dt small { display: block; font-weight: 400; font-size: 11px; color: #5f5d54; }
+  #billsNew .bn-n { min-width: 0; } #billsNew .bn-n b { display: block; font-size: 16px; font-weight: 600; } #billsNew .bn-n > span:not(.bn-alert) { font-size: 13px; color: #5f5d54; margin-right: 6px; }
+  #billsNew .bn-alert { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; font-size: 12px; padding: 2px 8px 2px 3px; border-radius: 11px; margin-top: 2px; max-width: 100%; }
+  #billsNew .bn-alert::before { content: "!"; display: inline-grid; place-items: center; width: 17px; height: 17px; flex-shrink: 0; border-radius: 50%; font-size: 11px; font-weight: 600; color: #fff; }
+  #billsNew .bn-alert.red { background: var(--bn-red-bg); color: var(--bn-red); } #billsNew .bn-alert.red::before { background: var(--bn-red); }
+  #billsNew .bn-alert.amber { background: var(--bn-amber-bg); color: var(--bn-amber); } #billsNew .bn-alert.amber::before { background: #b97a14; }
+  #billsNew .bn-it .bn-alert, #billsNew .bn-e .bn-alert, #billsNew .bn-benv .bn-alert { background: #fff; }
+  #billsNew .bn-pc { display: none; }
+  #billsNew .bn-env { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 8px; }
+  #billsNew .bn-e { position: relative; overflow: hidden; border: 0; border-radius: 10px; padding: 16px 8px 12px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; text-align: center; cursor: pointer; font: inherit; min-height: 128px; background: var(--bn-teal-bg); color: var(--bn-teal); }
+  #billsNew .bn-e .fill { position: absolute; left: 0; right: 0; bottom: 0; opacity: .35; background: currentColor; }
+  #billsNew .bn-e > *:not(.fill) { position: relative; width: 100%; }
+  #billsNew .bn-e b { font-size: 16px; font-weight: 600; color: #23251f; line-height: 24px; height: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #billsNew .bn-e .big { font-size: 18px; font-weight: 600; line-height: 32px; height: 32px; }
+  #billsNew .bn-e small { font-size: 13px; color: #5f5d54; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #billsNew .bn-e .bn-alert { margin-top: auto; width: auto !important; align-self: center; }
+  #billsNew .bn-e.food { background: var(--bn-green-bg); color: var(--bn-green); } #billsNew .bn-e.trans { background: var(--bn-blue-bg); color: var(--bn-blue); }
+  #billsNew .bn-e.fun { background: var(--bn-purple-bg); color: var(--bn-purple); } #billsNew .bn-e.care { background: var(--bn-rose-bg); color: var(--bn-rose); }
+  #billsNew .bn-e.shop, #billsNew .bn-e.low { background: var(--bn-amber-bg); color: var(--bn-amber); box-shadow: inset 0 0 0 2px #e2b65d; }
+  #billsNew .bn-e.health, #billsNew .bn-e.rose2 { background: var(--bn-rose-bg); color: var(--bn-rose); } #billsNew .bn-e.sport, #billsNew .bn-e.teal2 { background: var(--bn-teal-bg); color: var(--bn-teal); }
+  #billsNew .bn-e.over { background: var(--bn-red-bg) !important; color: var(--bn-red) !important; box-shadow: inset 0 0 0 2px var(--bn-red) !important; }
+  #billsNew .bn-e.over .fill { display: none; } #billsNew .bn-e.over b { color: var(--bn-red); }
+  #billsNew .bn-e:focus-visible, #billsNew .bn-goal-b:focus-visible { outline: 2px solid #3d6b4f; outline-offset: 2px; }
+  #billsNew .bn-note { font-size: 13px; color: #5f5d54; margin-top: 8px; }
+  @media (min-width: 900px) {
+    #billsNew .bn-sum { max-width: 760px; }
+    #billsNew .bn-cols { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    #billsNew .bn-ph { display: none; } #billsNew .bn-pc { display: block; }
+    #billsNew .bn-env { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #billsNew .bn-rail { position: relative; padding-left: 72px; }
+    #billsNew .bn-rail::before { content: ""; position: absolute; left: 31px; top: 8px; bottom: 8px; width: 4px; border-radius: 2px; background: var(--bn-grey); }
+    #billsNew .bn-stop { position: relative; margin-bottom: 8px; }
+    #billsNew .bn-stop .k { position: absolute; left: -72px; top: 8px; width: 64px; text-align: center; }
+    #billsNew .bn-stop .k i { display: block; width: 18px; height: 18px; border-radius: 50%; margin: 0 auto 2px; border: 3px solid #fffaf0; background: var(--bn-blue); }
+    #billsNew .bn-stop .k.paid i { background: var(--bn-green); } #billsNew .bn-stop .k.today i { background: #d99a2b; } #billsNew .bn-stop .k.late i { background: var(--bn-red); }
+    #billsNew .bn-stop .k span { font-size: 11px; font-weight: 600; }
+    #billsNew .bn-benv { border-radius: 8px; padding: 8px 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; background: var(--bn-blue-bg); }
+    #billsNew .bn-benv.today { background: var(--bn-amber-bg); } #billsNew .bn-benv.paid { background: var(--bn-green-bg); } #billsNew .bn-benv.late { background: var(--bn-red-bg); }
+    #billsNew .bn-benv b { font-size: 16px; font-weight: 600; } #billsNew .bn-benv .s { font-size: 13px; color: #5f5d54; grid-column: 1; } #billsNew .bn-benv .bn-num { grid-row: 1 / 3; grid-column: 2; font-weight: 600; }
+  }
+  @media (max-width: 420px) { #billsNew .bn-sum b { font-size: 14px; } #billsNew .bn-e .big { font-size: 17px; } #billsNew .bn-e .bn-alert { font-size: 11px; } }
+
   .imp-confirm { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 9999; display: flex; align-items: flex-end; justify-content: center; } .imp-confirm-box { background: var(--card); color: var(--text); width: 100%; max-width: 480px; border-radius: 16px 16px 0 0; padding: 20px 16px 24px; } .imp-confirm-box h3 { margin: 0 0 12px; font-size: 17px; font-weight: 600; } .ic-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; } .ic-row span { color: var(--muted); } .ic-row b { font-weight: 500; text-align: right; } .ic-warn { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--card2); border: 1px solid var(--line); font-size: 13px; } .ic-note { margin-top: 10px; font-size: 12px; color: var(--muted); } .ic-btns { display: flex; gap: 8px; margin-top: 16px; } .ic-btns button { flex: 1; min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--card2); color: var(--text); font-size: 15px; } .ic-btns .ic-ok { background: var(--accent); color: #fff; border-color: var(--accent); }
   .cal-month-tile { min-width: 0; padding: 12px 8px; } .cmt-name { font-size: 13px; font-weight: 500; } .cmt-amt { font-size: 14px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .cal-legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 11px; color: var(--muted); margin: 6px 2px 0; }
@@ -11021,6 +11096,49 @@ function mainLine(){var cu=document.getElementById('comingUp');if(!cu)return;var
 function wrap(name,after){var o=window[name];if(typeof o!=='function'||o.__w36)return;var f=function(){var x=o.apply(this,arguments);try{after()}catch(e){console.warn(e)}return x};f.__w36=1;window[name]=f}
 wrap('renderBudgets_',render);wrap('renderApp',function(){mainLine();var bp=document.getElementById('budgetPage');if(bp&&bp.offsetParent)render()});
 setTimeout(function(){try{mainLine();render()}catch(e){console.warn(e)}},2200);
+})();
+</script>
+<script>
+(function(){
+if(window.__v37)return;window.__v37=1;var H=window.__pvHelpers;if(!H)return;var esc=H.esc;
+function m2(n){n=Number(n)||0;return (n<0?'−':'')+'RM'+Math.abs(n).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2})}
+var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function goal(){var g=2000;try{(customTags||[]).forEach(function(c){if(c.category==='__goal__'){var v=Number(c.subTag);if(v>=0)g=v}})}catch(e){}return g}
+async function setGoal(v){customTags.push({category:'__goal__',subTag:String(v)});try{await callApi('addCustomTag',{category:'__goal__',subTag:String(v)})}catch(e){}}
+function ym(d){return String(d||'').slice(0,7)}
+function addM(k,n){var y=+k.slice(0,4),m=+k.slice(5,7)-1+n;y+=Math.floor(m/12);m=((m%12)+12)%12;return y+'-'+String(m+1).padStart(2,'0')}
+var COL={'Food':'food','Transport':'trans','Entertainment':'fun','Personal Care':'care','Shopping':'shop','Health':'health','Sports':'sport','Social':'social'};
+function data(){var all=H.prep();var now=new Date();var cur=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');var dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();var day=now.getDate();
+var sal=0,lastSal=0,lastD='';all.forEach(function(t){if(!H.isSal(t))return;if(ym(t.date)===cur)sal+=Number(t.amount||0);if((t.date||'')>lastD){lastD=t.date;lastSal=Number(t.amount||0)}});var salEst=sal||lastSal;
+var bills=[],billsTot=0;try{(commitments||[]).forEach(function(c){if(c.active===false||c.active==='no'||c.cycle==='yearly')return;var st={};try{st=commitStatus_(c)||{}}catch(e){}var amt=Number(c.amount)||0;billsTot+=amt;var pa=Number(st.paid)||0;var usd=/usd/i.test((c.notes||'')+' '+(c.name||''));if(!amt||pa>amt*2||pa<amt*0.5)pa=0;bills.push({name:c.name,day:Number(c.dueDay)||1,amt:amt,paid:st.key==='paid',paidAmt:pa,usd:usd,later:st.key==='later'})})}catch(e){}
+bills.sort(function(a,b){return a.day-b.day});
+var cats={},spent=0;var m1=addM(cur,-1),m2_=addM(cur,-2),m3=addM(cur,-3);var past=0;
+all.forEach(function(t){if(t._bk!=='Everyday')return;var s=H.spend(t);if(!s)return;var k=ym(t.date);var c=H.catName(t.category);if(!cats[c])cats[c]={now:0,avg3:0};if(k===cur){cats[c].now+=s;spent+=s}if(k===m1||k===m2_||k===m3){cats[c].avg3+=s/3;past+=s/3}});
+var pace=day>=7?spent/day:(past/30);var estSave=salEst-billsTot-Math.max(spent,spent+pace*(dim-day));var g=goal();var canSpend=salEst-billsTot-g;var left=canSpend-spent;var daysLeft=Math.max(1,dim-day+1);
+var tot3=0;Object.keys(cats).forEach(function(c){tot3+=cats[c].avg3});var lim=(typeof budgets_==='function')?budgets_():{};
+var env=Object.keys(cats).map(function(c){var o=cats[c];var key=Object.keys(lim).filter(function(k){return H.catName(k)===c})[0];var sug=tot3>0?Math.max(0,Math.round(o.avg3/tot3*Math.max(0,canSpend)/10)*10):0;var limit=key?Number(lim[key]):sug;return {name:c,key:key||(c==='Vios'?'Vehicle':c),now:o.now,limit:limit,avg3:o.avg3}}).filter(function(e){return e.limit>0||e.now>0}).sort(function(a,b){return b.limit-a.limit});
+return {cur:cur,mon:MN[now.getMonth()],day:day,dim:dim,sal:sal,salEst:salEst,bills:bills,billsTot:billsTot,spent:spent,estSave:estSave,goal:g,canSpend:canSpend,left:left,perDay:left/daysLeft,daysLeft:daysLeft,env:env}}
+function alertH(cls,txt){return '<span class="bn-alert '+cls+'">'+esc(txt)+'</span>'}
+function render(){var cp=document.getElementById('commitPage');if(!cp)return;var box=document.getElementById('billsNew');if(!box){box=document.createElement('div');box.id='billsNew';cp.insertBefore(box,cp.firstChild)}var d=data();var good=d.estSave>=d.goal;var unpaid=d.bills.filter(function(b){return !b.paid&&!b.later});var leftToPay=0;unpaid.forEach(function(b){leftToPay+=b.amt});
+var h='<div class="bn-goal '+(good?'':'bad')+'"><button class="bn-goal-b" id="bnGoal">Goal: save '+m2(d.goal)+' this month</button><span>'+(good?'On track · you will save about '+m2(d.estSave):'Behind · you will save only about '+m2(d.estSave)+' ('+m2(d.goal-d.estSave)+' short)')+'</span></div>';
+h+='<div class="bn-sum"><div class="t-green"><small>Save by '+d.dim+' '+d.mon+'</small><b>'+m2(d.estSave)+'</b></div><div class="t-blue"><small>Can still spend</small><b>'+m2(d.left)+'</b></div><div class="t-amber"><small>Per day</small><b>'+m2(d.perDay)+'</b></div></div>';
+var rows='',rail='';var pos=function(dd){return d.dim>1?((dd-1)/(d.dim-1)*100):0};var days={};d.bills.forEach(function(b){(days[b.day]=days[b.day]||[]).push(b)});
+var strip='<div class="bn-strip"><div class="tr"></div><div class="dn" style="width:'+pos(d.day)+'%"></div><div class="td" style="left:'+pos(d.day)+'%"></div>';var lastL=-99;Object.keys(days).forEach(function(k){var bs=days[k];var p=pos(+k);var showL=(+k===d.day)||(p-lastL>=14);if(showL)lastL=p;var st=bs.every(function(b){return b.paid})?'paid':(+k===d.day?'today':(+k<d.day?'late':'soon'));strip+='<div class="d '+st+'" style="left:'+pos(+k)+'%"><i></i>'+(showL?'<span>'+k+(+k===d.day?' today':'')+'</span>':'')+'</div>'});strip+='</div>';
+d.bills.forEach(function(b){var st=b.paid?'paid':(b.day===d.day?'today':(b.day<d.day?'late':'soon'));var sub='',al='';if(b.paid){sub='paid';if(!b.usd&&b.paidAmt&&b.amt&&b.paidAmt>b.amt*1.15)al=alertH('red',Math.round((b.paidAmt/b.amt-1)*100)+'% more')}else if(st==='today')al=alertH('amber','Due today');else if(st==='late')al=alertH('red','Overdue '+(d.day-b.day)+' day'+(d.day-b.day>1?'s':''));else sub='in '+(b.day-d.day)+' day'+(b.day-d.day>1?'s':'');var amt=b.paid&&b.paidAmt?b.paidAmt:b.amt;
+rows+='<div class="bn-it '+st+'"><div class="bn-dt">'+b.day+'<small>'+d.mon.toUpperCase()+'</small></div><div class="bn-n"><b>'+esc(b.name)+'</b>'+(sub?'<span>'+sub+'</span>':'')+al+'</div><span class="bn-num">'+m2(amt)+'</span></div>';
+rail+='<div class="bn-stop"><div class="k '+st+'"><i></i><span>'+b.day+' '+d.mon+'</span></div><div class="bn-benv '+st+'"><b>'+esc(b.name)+'</b><span class="bn-num">'+m2(amt)+'</span><span class="s">'+(sub||'')+al+'</span></div></div>'});
+var nowIdx=rail.indexOf('<div class="bn-stop"><div class="k today')>=0?rail.indexOf('<div class="bn-stop"><div class="k today'):-1;
+h+='<div class="bn-cols"><div class="bn-sec bills"><div class="hd">'+d.mon+' bills <span>'+m2(leftToPay)+' left to pay</span></div><div class="bd"><div class="bn-ph">'+strip+rows+'</div><div class="bn-pc"><div class="bn-rail">'+rail+'</div></div></div></div>';
+h+='<div class="bn-sec env"><div class="hd">Spending envelopes <span>tap one to change its limit</span></div><div class="bd"><div class="bn-env">';
+d.env.forEach(function(e,i){var leftE=e.limit-e.now;var over=e.limit>0&&e.now>e.limit;var low=!over&&e.limit>0&&e.now>=e.limit*0.65;var c=COL[e.name]||(['other','teal2','rose2'][i%3]);var fill=e.limit>0?Math.max(0,Math.min(100,leftE/e.limit*100)):0;
+h+='<button class="bn-e '+c+(over?' over':'')+(low?' low':'')+'" data-k="'+esc(e.key)+'" data-v="'+e.limit+'" data-n="'+esc(e.name)+'"><span class="fill" style="height:'+fill+'%"></span><b>'+esc(e.name)+'</b><span class="bn-num big">'+(over?m2(-(e.now-e.limit)):m2(leftE))+'</span><small>'+(over?'spent '+m2(e.now):'left of '+m2(e.limit))+'</small>'+(over?alertH('red','Over by '+m2(e.now-e.limit)):(low?alertH('amber','Running low'):''))+'</button>'});
+h+='</div><div class="bn-note">Limits are suggested from your usual spending. Bills and one-offs are not counted here.</div></div></div></div>';
+box.innerHTML=h;
+box.querySelector('#bnGoal').onclick=async function(){var v=await askTextInline_('How much do you want to save each month? (RM)',String(d.goal));if(v==null)return;var n=Number(String(v).replace(/[^0-9.]/g,''));if(!(n>=0))return;await setGoal(n);render()};
+box.querySelectorAll('.bn-e').forEach(function(b){b.onclick=async function(){var v=await askTextInline_('Monthly limit for '+b.dataset.n+' (RM)',b.dataset.v);if(v==null)return;var n=Number(String(v).replace(/[^0-9.]/g,''));if(!(n>=0))return;if(typeof saveBudget_==='function')await saveBudget_(b.dataset.k,n);render()}})}
+function wrap(name,after){var o=window[name];if(typeof o!=='function'||o.__w37)return;var f=function(){var x=o.apply(this,arguments);try{after()}catch(e){console.warn(e)}return x};f.__w37=1;window[name]=f}
+wrap('renderCommitments_',render);wrap('switchInsightsSub',function(){var cp=document.getElementById('commitPage');if(cp&&cp.offsetParent)render()});wrap('renderApp',function(){var cp=document.getElementById('commitPage');if(cp&&cp.offsetParent)render()});
+setTimeout(function(){try{render()}catch(e){console.warn(e)}},2400);
 })();
 </script>
 </body>
