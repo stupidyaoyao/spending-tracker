@@ -895,6 +895,35 @@
     .ccp-f { color: var(--muted); font-size: 12px; margin-top: 6px; }
   }
 
+
+  /* v36 plan */
+  #budgetPage > :not(#planBox) { display: none !important; }
+  .pl { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; background: var(--card); }
+  .pl-goal { font-size: 15px; margin-bottom: 10px; }
+  .pl-goal button { font: inherit; font-weight: 600; color: var(--accent); background: transparent; border: 1px dashed var(--accent); border-radius: 8px; padding: 2px 10px; cursor: pointer; min-height: 32px; }
+  .pl-big { border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
+  .pl-big small { display: block; font-size: 13px; color: var(--muted); }
+  .pl-big b { display: block; font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .pl-big span { display: block; font-size: 13px; margin-top: 2px; }
+  .pl-big.ok { background: rgba(61,138,90,.12); } .pl-big.ok b { color: #3d8a5a; }
+  .pl-big.bad { background: rgba(192,83,74,.12); border: 1px solid rgba(192,83,74,.55); } .pl-big.bad b, .pl-big.bad span { color: #c0534a; }
+  .pl-left { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 8px; }
+  .pl-left small { display: block; font-size: 12px; color: var(--muted); } .pl-left b { font-size: 20px; font-variant-numeric: tabular-nums; } .pl-left b.neg { color: #c0534a; }
+  .pl-bar { position: relative; height: 10px; border-radius: 5px; background: var(--line); overflow: visible; margin: 8px 0 4px; }
+  .pl-bar i { display: block; height: 100%; border-radius: 5px; background: #3d8a5a; } .pl-bar i.over { background: #c0534a; }
+  .pl-bar em { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); }
+  .pl-sm { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .pl-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; } .pl-h span { font-size: 12px; color: var(--muted); }
+  .pl-t { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .pl-t th { font-size: 11px; color: var(--muted); font-weight: 600; text-align: right; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  .pl-t td { text-align: right; padding: 8px 4px; border-bottom: 1px solid var(--line); } .pl-t td:first-child, .pl-t th:first-child { text-align: left; }
+  .pl-t td.neg { color: #c0534a; font-weight: 600; } .pl-t td.warn { color: #b7791f; } .pl-t tr.over td:first-child { color: #c0534a; }
+  .pl-lim { font: inherit; font-variant-numeric: tabular-nums; background: transparent; border: 1px dashed var(--line2, var(--line)); border-radius: 6px; padding: 2px 8px; color: var(--text); cursor: pointer; min-height: 30px; }
+  .pl-lim.mine { border-style: solid; border-color: var(--accent); }
+  .safe-line { display: flex; width: 100%; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; text-align: left; border: 1px solid rgba(61,138,90,.45); background: rgba(61,138,90,.08); color: var(--text); border-radius: 10px; padding: 8px 12px; margin: 0 0 8px; font-size: 13px; cursor: pointer; min-height: 40px; }
+  .safe-line.bad { border-color: rgba(192,83,74,.6); background: rgba(192,83,74,.08); } .safe-line.bad .sl-r { color: #c0534a; }
+  .safe-line .sl-r { color: var(--muted); font-size: 12px; }
+
   .imp-confirm { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 9999; display: flex; align-items: flex-end; justify-content: center; } .imp-confirm-box { background: var(--card); color: var(--text); width: 100%; max-width: 480px; border-radius: 16px 16px 0 0; padding: 20px 16px 24px; } .imp-confirm-box h3 { margin: 0 0 12px; font-size: 17px; font-weight: 600; } .ic-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; } .ic-row span { color: var(--muted); } .ic-row b { font-weight: 500; text-align: right; } .ic-warn { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--card2); border: 1px solid var(--line); font-size: 13px; } .ic-note { margin-top: 10px; font-size: 12px; color: var(--muted); } .ic-btns { display: flex; gap: 8px; margin-top: 16px; } .ic-btns button { flex: 1; min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--card2); color: var(--text); font-size: 15px; } .ic-btns .ic-ok { background: var(--accent); color: #fff; border-color: var(--accent); }
   .cal-month-tile { min-width: 0; padding: 12px 8px; } .cmt-name { font-size: 13px; font-weight: 500; } .cmt-amt { font-size: 14px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .cal-legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 11px; color: var(--muted); margin: 6px 2px 0; }
@@ -10954,6 +10983,44 @@ wrap('switchInsightsSub',function(sub){bills();if(sub==='budget'&&typeof switchI
 function linksGrid(){var pg=document.getElementById('splitsInsightsPage');if(!pg)return;var open=pg.querySelectorAll('.link-card');var lb=document.getElementById('lkBody'),lt=document.getElementById('lkToggle');var vis=[].some.call(open,function(c){return c.offsetParent&&!(lb&&lb.contains(c))});if(!vis&&lb&&lt&&!pg.__autoOpen){pg.__autoOpen=1;if(lb.offsetParent===null)lt.click();var nt=document.getElementById('lkNone');if(!nt){nt=document.createElement('div');nt.id='lkNone';nt.className='lk-none';nt.textContent='Nothing open right now. Every split and claim is settled. They are listed below.';lt.parentNode.insertBefore(nt,lt)}}var c=pg.querySelector('.link-card');if(c&&c.parentElement)c.parentElement.classList.add('links-grid')}
 wrap('renderApp',function(){bills();linksGrid();var f=document.querySelector('.fab-row .fab.secondary');if(f)f.classList.add('fab-up')});
 setTimeout(function(){bills();linksGrid();tagOverview();var f=document.querySelector('.fab-row .fab.secondary');if(f)f.classList.add('fab-up')},1800);
+})();
+</script>
+<script>
+(function(){
+if(window.__v36)return;window.__v36=1;var H=window.__pvHelpers;if(!H)return;var esc=H.esc,m0=H.money0;
+var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function goal(){var g=2000;try{(customTags||[]).forEach(function(c){if(c.category==='__goal__'){var v=Number(c.subTag);if(v>=0)g=v}})}catch(e){}return g}
+async function setGoal(v){customTags.push({category:'__goal__',subTag:String(v)});try{await callApi('addCustomTag',{category:'__goal__',subTag:String(v)})}catch(e){}}
+function ym(d){return String(d||'').slice(0,7)}
+function addM(k,n){var y=+k.slice(0,4),m=+k.slice(5,7)-1+n;y+=Math.floor(m/12);m=((m%12)+12)%12;return y+'-'+String(m+1).padStart(2,'0')}
+function calc(){var all=H.prep();var now=new Date();var cur=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');var dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();var day=now.getDate();
+var sal=0,lastSal=0,lastD='';all.forEach(function(t){if(!H.isSal(t))return;if(ym(t.date)===cur)sal+=Number(t.amount||0);if((t.date||'')>lastD){lastD=t.date;lastSal=Number(t.amount||0)}});var salEst=sal||lastSal;
+var bills=0;try{(commitments||[]).forEach(function(c){if(c.active===false||c.active==='no')return;if(c.cycle==='yearly')return;bills+=Number(c.amount)||0})}catch(e){}
+var cats={},spent=0;var m1=addM(cur,-1),m2=addM(cur,-2),m3=addM(cur,-3);var past={};past[m1]=0;past[m2]=0;past[m3]=0;
+all.forEach(function(t){if(t._bk!=='Everyday')return;var s=H.spend(t);if(!s)return;var k=ym(t.date);var c=H.catName(t.category);if(!cats[c])cats[c]={now:0,last:0,avg3:0};if(k===cur){cats[c].now+=s;spent+=s}if(k===m1)cats[c].last+=s;if(k===m1||k===m2||k===m3){cats[c].avg3+=s/3;past[k]+=s}});
+var avg3=(past[m1]+past[m2]+past[m3])/3;
+var pace=day>=7?spent/day:(avg3/30);var estSpend=Math.max(spent,spent+pace*(dim-day));var estSave=salEst-bills-estSpend;
+var g=goal();var canSpend=salEst-bills-g;var left=canSpend-spent;var daysLeft=Math.max(1,dim-day+1);
+var tot3=0;Object.keys(cats).forEach(function(c){tot3+=cats[c].avg3});var lim=(typeof budgets_==='function')?budgets_():{};
+Object.keys(cats).forEach(function(c){var o=cats[c];o.sug=tot3>0?Math.max(0,Math.round(o.avg3/tot3*canSpend/10)*10):0;var key=Object.keys(lim).filter(function(k){return H.catName(k)===c})[0];o.mine=key?Number(lim[key]):null;o.key=key||(c==='Vios'?'Vehicle':c)});
+return {cur:cur,mon:MN[now.getMonth()],day:day,dim:dim,sal:sal,salEst:salEst,bills:bills,spent:spent,estSave:estSave,goal:g,canSpend:canSpend,left:left,perDay:left/daysLeft,daysLeft:daysLeft,cats:cats,avg3:avg3}}
+function render(){var bp=document.getElementById('budgetPage');if(!bp)return;var box=document.getElementById('planBox');if(!box){box=document.createElement('div');box.id='planBox';bp.insertBefore(box,bp.firstChild)}var r=calc();var good=r.estSave>=r.goal;
+var h='<div class="pl"><div class="pl-goal">Goal: save <button id="plGoal">'+m0(r.goal)+'</button> this month</div>';
+h+='<div class="pl-big '+(good?'ok':'bad')+'"><small>By the end of '+r.mon+' you will save about</small><b>'+m0(r.estSave)+'</b>'+(good?'<span>Nice, you are on track.</span>':'<span>That is '+m0(r.goal-r.estSave)+' less than your goal. Spend less to catch up.</span>')+'</div>';
+h+='<div class="pl-left"><div><small>You can still spend</small><b class="'+(r.left<0?'neg':'')+'">'+m0(r.left)+'</b></div><div><small>Per day ('+r.daysLeft+' days left)</small><b class="'+(r.perDay<0?'neg':'')+'">'+m0(r.perDay)+'</b></div></div>';
+var pct=r.canSpend>0?Math.min(100,r.spent/r.canSpend*100):100;var should=Math.min(100,r.day/r.dim*100);h+='<div class="pl-bar"><i class="'+(r.spent>r.canSpend*r.day/r.dim?'over':'')+'" style="width:'+pct+'%"></i><em style="left:'+should+'%"></em></div><div class="pl-sm">Spent '+m0(r.spent)+' of '+m0(r.canSpend)+'. The line shows where you should be today.</div>';
+h+='<div class="pl-sm">Salary '+m0(r.salEst)+(r.sal?'':' (expected)')+' − bills '+m0(r.bills)+' − goal '+m0(r.goal)+' = spend up to '+m0(r.canSpend)+'</div></div>';
+var cs=Object.keys(r.cats).filter(function(c){var o=r.cats[c];return o.now>0||o.avg3>=10}).sort(function(a,b){return r.cats[b].avg3-r.cats[a].avg3});
+h+='<div class="pl"><div class="pl-h"><b>Each category this month</b><span>tap a limit to change</span></div><table class="pl-t"><thead><tr><th></th><th>Now</th><th>Last month</th><th>Usual</th><th>Limit</th></tr></thead><tbody>';
+cs.forEach(function(c){var o=r.cats[c];var limit=o.mine!=null?o.mine:o.sug;var over=limit>0&&o.now>limit;var near=!over&&limit>0&&o.now>=limit*0.8;h+='<tr class="'+(over?'over':'')+'"><td>'+esc(c)+'</td><td class="'+(over?'neg':(near?'warn':''))+'">'+m0(o.now)+'</td><td>'+m0(o.last)+'</td><td>'+m0(o.avg3)+'</td><td><button class="pl-lim'+(o.mine!=null?' mine':'')+'" data-k="'+esc(o.key)+'" data-v="'+limit+'">'+m0(limit)+'</button></td></tr>'});
+h+='</tbody></table><div class="pl-sm">Usual = average of the last 3 months. Limits are suggested for you. Bills and one-offs are not in this list.</div></div>';
+box.innerHTML=h;
+box.querySelector('#plGoal').onclick=async function(){var v=await askTextInline_('How much do you want to save each month? (RM)',String(r.goal));if(v==null)return;var n=Number(String(v).replace(/[^0-9.]/g,''));if(!(n>=0))return;await setGoal(n);render();mainLine()};
+box.querySelectorAll('.pl-lim').forEach(function(b){b.onclick=async function(){var v=await askTextInline_('Monthly limit for '+b.closest('tr').firstChild.textContent+' (RM)',b.dataset.v);if(v==null)return;var n=Number(String(v).replace(/[^0-9.]/g,''));if(!(n>=0))return;if(typeof saveBudget_==='function')await saveBudget_(b.dataset.k,n);render()}})}
+function mainLine(){var cu=document.getElementById('comingUp');if(!cu)return;var el=document.getElementById('safeLine');if(!el){el=document.createElement('button');el.id='safeLine';cu.parentNode.insertBefore(el,cu);el.onclick=function(){try{switchPage('insights');switchInsightsSub('commit')}catch(e){}}}var r=calc();var bad=r.estSave<r.goal;el.className='safe-line'+(bad?' bad':'');el.innerHTML='<span>You can still spend <b>'+m0(r.left)+'</b> · <b>'+m0(r.perDay)+'</b> a day</span><span class="sl-r">'+(bad?'Below your saving goal':'On track to save '+m0(r.goal))+' ›</span>'}
+function wrap(name,after){var o=window[name];if(typeof o!=='function'||o.__w36)return;var f=function(){var x=o.apply(this,arguments);try{after()}catch(e){console.warn(e)}return x};f.__w36=1;window[name]=f}
+wrap('renderBudgets_',render);wrap('renderApp',function(){mainLine();var bp=document.getElementById('budgetPage');if(bp&&bp.offsetParent)render()});
+setTimeout(function(){try{mainLine();render()}catch(e){console.warn(e)}},2200);
 })();
 </script>
 </body>
