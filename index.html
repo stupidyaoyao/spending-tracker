@@ -999,6 +999,59 @@
   }
   @media (max-width: 420px) { #billsNew .bn-sum b { font-size: 14px; } #billsNew .bn-e .big { font-size: 17px; } #billsNew .bn-e .bn-alert { font-size: 11px; } }
 
+
+  /* v38 overview redesign */
+  #overviewPage .num, #cycCompare .num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #overviewPage .ex { font-size: 13px; color: #5f5d54; }
+  #overviewPage .mp { font-size: 16px; font-weight: 600; color: #23251f; }
+  .ox-sec { border-radius: 16px; overflow: hidden; border: 1px solid #e4ded1; margin-bottom: 16px; }
+  .ox-sec .hd { padding: 12px 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-weight: 600; font-size: 16px; }
+  .ox-sec .hd span { font-weight: 400; font-size: 13px; }
+  .ox-sec .bd { padding: 12px 16px; }
+  .ox-green .hd { background: #dcefe2; color: #2f7a4c; } .ox-green .bd { background: #f8fcf9; }
+  .ox-teal .hd { background: #d5ecea; color: #1f6f6a; } .ox-teal .bd { background: #f7fbfa; }
+  #overviewPage > .ox-wrap { background: transparent !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; }
+  .ox-legend { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .ox-legend span { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #5f5d54; }
+  .ox-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .b-bill { background: #d99a2b; } .b-day { background: #245a85; } .b-save { background: #2f7a4c; }
+  .ox-cy { display: block; width: 100%; text-align: left; font: inherit; color: #23251f; cursor: pointer; padding: 12px; border-radius: 12px; margin-bottom: 8px; background: #fff; border: 1px solid #e4ded1; }
+  .ox-cy.now { border: 2px solid #2f7a4c; }
+  .ox-cy:focus-visible { outline: 2px solid #3d6b4f; outline-offset: 2px; }
+  .ox-cy-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .ox-cy-top .mp small { font-weight: 400; color: #2f7a4c; font-size: 12px; margin-left: 6px; }
+  .ox-cy-top .num { font-size: 18px; font-weight: 600; color: #2f7a4c; } .ox-cy-top .num.low { color: #8a5a0c; } .ox-cy-top .num.neg { color: #a83e33; }
+  .ox-cy-top .pct { font-size: 13px; color: #5f5d54; margin-left: 6px; }
+  .ox-bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; margin: 8px 0 6px; background: #ebe6db; }
+  .ox-bar i { display: block; height: 100%; }
+  .ox-sub { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; font-size: 13px; color: #5f5d54; }
+  .ox-sub b { font-weight: 600; color: #23251f; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+  .ox-alert { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; font-size: 12px; padding: 2px 8px 2px 4px; border-radius: 12px; white-space: nowrap; }
+  .ox-alert::before { content: "!"; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; font-size: 11px; font-weight: 600; color: #fff; }
+  .ox-alert.red { background: #f6dcd7; color: #a83e33; } .ox-alert.red::before { background: #a83e33; }
+  .ox-alert.amber { background: #f8e6bf; color: #8a5a0c; } .ox-alert.amber::before { background: #b97a14; }
+  .ox-alert.good { background: #dcefe2; color: #2f7a4c; } .ox-alert.good::before { content: "✓"; background: #2f7a4c; }
+  .ox-wr { padding: 8px 0; border-bottom: 1px solid #e4ded1; } .ox-wr:last-child { border-bottom: 0; }
+  .ox-wr-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .ox-wr-top .mp { display: flex; align-items: center; gap: 8px; }
+  .ox-wr .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .ox-track { height: 8px; border-radius: 4px; background: #ebe6db; overflow: hidden; margin: 6px 0 4px; } .ox-track i { display: block; height: 100%; border-radius: 4px; }
+  .ox-wr-sub { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; }
+  #overviewPage > .ovx-hid { display: flex !important; gap: 8px; flex-wrap: wrap; align-items: center; margin: 4px 0 12px; }
+  .ox-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 18px; background: #fff; border: 1px solid #e4ded1; font-size: 13px; color: #5f5d54; }
+  .ox-chip b { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; color: #23251f; }
+  .ox-chip-btn { min-height: 36px; }
+  #overviewPage > .ovx-list { border-radius: 16px; overflow: hidden; border: 1px solid #e4ded1; background: #fbf9fd; padding: 0 12px 8px; margin-bottom: 16px; }
+  #overviewPage > .ovx-list .ox-oo-hd { background: #e6dcf3; color: #5d3f8a; margin: 0 -12px 8px; padding: 12px 16px; display: flex !important; justify-content: space-between; align-items: baseline; gap: 8px; border: 0 !important; }
+  #overviewPage > .ovx-list .ox-oo-hd span { font-weight: 600; font-size: 16px; } #overviewPage > .ovx-list .ox-oo-hd small { font-size: 13px; }
+  #overviewPage > .ovx-list .ov-li { background: #e6dcf3; border-radius: 12px; padding: 12px; margin-bottom: 8px; border: 0 !important; display: grid !important; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; }
+  #overviewPage > .ovx-list .ov-li b { font-size: 16px; font-weight: 600; } #overviewPage > .ovx-list .ov-li em { font-style: normal; font-weight: 600; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  #overviewPage > .ovx-list .ov-tk { width: auto !important; height: 36px !important; padding: 0 12px !important; border-radius: 18px !important; border: 1.5px solid #5d3f8a !important; background: #fff !important; color: #5d3f8a; font-weight: 600; font-size: 13px; }
+  #overviewPage > .ovx-list .ov-tk::before { display: none !important; }
+  #overviewPage > .ovx-list .ov-tk::after { content: "Count it"; position: static !important; border: 0 !important; background: none !important; width: auto !important; height: auto !important; transform: none !important; }
+  #overviewPage > .ovx-list .ov-tk.on { background: #5d3f8a !important; color: #fff; } #overviewPage > .ovx-list .ov-tk.on::after { content: "Counted"; }
+  #overviewPage > .ovx-list .ov-sg { margin-top: 4px; font-size: 13px; color: #5d3f8a; display: flex; justify-content: space-between; }
+
   .imp-confirm { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 9999; display: flex; align-items: flex-end; justify-content: center; } .imp-confirm-box { background: var(--card); color: var(--text); width: 100%; max-width: 480px; border-radius: 16px 16px 0 0; padding: 20px 16px 24px; } .imp-confirm-box h3 { margin: 0 0 12px; font-size: 17px; font-weight: 600; } .ic-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; } .ic-row span { color: var(--muted); } .ic-row b { font-weight: 500; text-align: right; } .ic-warn { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--card2); border: 1px solid var(--line); font-size: 13px; } .ic-note { margin-top: 10px; font-size: 12px; color: var(--muted); } .ic-btns { display: flex; gap: 8px; margin-top: 16px; } .ic-btns button { flex: 1; min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--card2); color: var(--text); font-size: 15px; } .ic-btns .ic-ok { background: var(--accent); color: #fff; border-color: var(--accent); }
   .cal-month-tile { min-width: 0; padding: 12px 8px; } .cmt-name { font-size: 13px; font-weight: 500; } .cmt-amt { font-size: 14px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .cal-legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 11px; color: var(--muted); margin: 6px 2px 0; }
@@ -11139,6 +11192,31 @@ box.querySelectorAll('.bn-e').forEach(function(b){b.onclick=async function(){var
 function wrap(name,after){var o=window[name];if(typeof o!=='function'||o.__w37)return;var f=function(){var x=o.apply(this,arguments);try{after()}catch(e){console.warn(e)}return x};f.__w37=1;window[name]=f}
 wrap('renderCommitments_',render);wrap('switchInsightsSub',function(){var cp=document.getElementById('commitPage');if(cp&&cp.offsetParent)render()});wrap('renderApp',function(){var cp=document.getElementById('commitPage');if(cp&&cp.offsetParent)render()});
 setTimeout(function(){try{render()}catch(e){console.warn(e)}},2400);
+})();
+</script>
+<script>
+(function(){
+if(window.__v38)return;window.__v38=1;var H=window.__pvHelpers;if(!H)return;var esc=H.esc;
+function m2(n){n=Number(n)||0;return (n<0?'−':'')+'RM'+Math.abs(n).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2})}
+var CC={'Food':'#2f7a4c','Transport':'#245a85','Entertainment':'#5d3f8a','Personal Care':'#94384a','Shopping':'#d99a2b','Health':'#b0566a','Sports':'#1f6f6a','Social':'#7a5a2f','Bills':'#8a5a0c','Housing':'#6f6d63','Vios':'#245a85','Loss':'#a83e33','Subscriptions':'#5d3f8a','Work Expenses':'#1f6f6a','Services':'#6f6d63'};
+function col(c){return CC[c]||'#6f6d63'}
+function cycStats(k,withFixed){var all=H.prep();var sal=0,fx=0,ev=0,one=0,cats={};all.forEach(function(t){if(t._cyc!==k)return;if(H.isSal(t)){sal+=Number(t.amount||0);return}var s=H.spend(t);if(!s)return;if(t._bk==='Fixed')fx+=s;else if(t._bk==='One-off')one+=s;else ev+=s;if(t._bk==='Everyday'||(withFixed&&t._bk==='Fixed')){var c=H.catName(t.category);cats[c]=(cats[c]||0)+s}});return {k:k,sal:sal,fx:fx,ev:ev,one:one,cats:cats}}
+function cycles(){var cur=H.cyc(H.todayIso(),false),ks=[],k=cur;for(var i=0;i<6;i++){ks.push(k);k=H.prevCyc(k)}return {cur:cur,ks:ks}}
+function short(k){return H.cycLabel(k).replace(/ \d{4}$/,'')}
+function renderCompare(){var box=document.getElementById('cycCompare');if(!box)return;var c=cycles();var h='<div class="ox-sec ox-green"><div class="hd">Compare pay cycles <span>tap one to see items</span></div><div class="bd"><div class="ox-legend"><span><i class="b-bill"></i>Bills</span><span><i class="b-day"></i>Everyday</span><span><i class="b-save"></i>Saved</span></div>';
+c.ks.forEach(function(k){var s=cycStats(k,false);if(!s.sal&&!s.ev&&!s.fx)return;var saved=s.sal-s.fx-s.ev;var pct=s.sal?Math.round(saved/s.sal*100):null;var base=Math.max(s.sal,s.fx+s.ev,1);var wb=s.fx/base*100,wd=s.ev/base*100,ws=Math.max(0,saved)/base*100;var cls=!s.sal?'':(saved<0?'neg':(pct!==null&&pct<20?'low':''));
+h+='<button class="ox-cy'+(k===c.cur?' now':'')+'" data-k="'+k+'"><span class="ox-cy-top"><span class="mp">'+esc(short(k))+(k===c.cur?'<small>now</small>':'')+'</span><span>'+(s.sal?'<span class="num '+cls+'">'+m2(saved)+'</span><span class="pct">'+pct+'% saved</span>':'<span class="ex">salary not in yet</span>')+'</span></span><span class="ox-bar"><i class="b-bill" style="width:'+wb+'%"></i><i class="b-day" style="width:'+wd+'%"></i><i class="b-save" style="width:'+ws+'%"></i></span><span class="ox-sub"><span>Salary <b>'+m2(s.sal)+'</b></span><span>Bills <b>'+m2(s.fx)+'</b></span><span>Everyday <b>'+m2(s.ev)+'</b></span>'+(s.one?'<span>One-off <b>'+m2(s.one)+'</b></span>':'')+(cls==='low'?'<span class="ox-alert amber">Low saving</span>':'')+(cls==='neg'?'<span class="ox-alert red">Spent more than salary</span>':'')+'</span></button>'});
+box.innerHTML=h+'</div></div>';box.querySelectorAll('.ox-cy').forEach(function(b){b.onclick=function(){if(window.pvOpenCycle_)window.pvOpenCycle_(b.dataset.k)}})}
+function renderWhere(){var ov=document.getElementById('overviewPage');if(!ov)return;var card=ov.querySelector(':scope > .ovx-where');if(!card)return;var st=H.ovState();var c=cycles();var k=c.cur;for(var i=0;i<(st.off||0);i++)k=H.prevCyc(k);var s=cycStats(k,!!st.fixed),p=cycStats(H.prevCyc(k),!!st.fixed);var list=Object.keys(s.cats).filter(function(x){return s.cats[x]>=1}).sort(function(a,b){return s.cats[b]-s.cats[a]});
+var h='<div class="ox-sec ox-teal"><div class="hd">Where your salary went <span>'+esc(short(k))+'</span></div><div class="bd">';if(!list.length)h+='<div class="ex">No spending in this cycle yet.</div>';
+list.forEach(function(x){var v=s.cats[x],pv=p.cats[x]||0;var pc=s.sal?v/s.sal*100:0;var d=v-pv;var al='';if(pv>0&&Math.abs(d)>=1){al=d<0?'<span class="ox-alert good">'+m2(-d)+' less</span>':'<span class="ox-alert '+(d>100&&d>pv*0.5?'red':'amber')+'">'+m2(d)+' more</span>'}else if(!pv)al='<span class="ex">new this cycle</span>';
+h+='<div class="ox-wr"><div class="ox-wr-top"><span class="mp"><i class="dot" style="background:'+col(x)+'"></i>'+esc(x)+'</span><span class="num mp">'+m2(v)+'</span></div><div class="ox-track"><i style="width:'+Math.min(100,Math.max(1,pc))+'%;background:'+col(x)+'"></i></div><div class="ox-wr-sub"><span class="ex">'+(s.sal?pc.toFixed(1)+'% of salary · ':'')+'last cycle '+m2(pv)+'</span>'+al+'</div></div>'});
+card.innerHTML=h+'</div></div>';card.classList.add('ox-wrap')}
+function renderOneOff(){var ov=document.getElementById('overviewPage');if(!ov)return;var l=ov.querySelector(':scope > .ovx-list');if(l){var g=l.querySelector('.ov-gh');if(g&&!g.__ox){g.__ox=1;g.classList.add('ox-oo-hd');g.innerHTML='<span>Big one-time costs</span><small>not in spending unless counted</small>'}}
+var hid=ov.querySelector(':scope > .ovx-hid');if(hid&&!hid.__ox){var t=hid.textContent;var mf=t.match(/Fixed RM ([\d,.]+) \((\d+)\)/),mo=t.match(/One-off RM ([\d,.]+) \((\d+)\)/);var btn=hid.querySelector('button');var hh='';if(mf)hh+='<span class="ox-chip">Bills left out <b>RM'+mf[1]+'</b></span>';if(mo)hh+='<span class="ox-chip">One-offs left out <b>RM'+mo[1]+'</b></span>';if(hh){hid.__ox=1;hid.innerHTML=hh;if(btn){btn.classList.add('ox-chip-btn');hid.appendChild(btn)}}}}
+function all(){try{renderCompare();renderWhere();renderOneOff()}catch(e){console.warn('v38',e)}}
+var o=window.renderOverview_;if(typeof o==='function'&&!o.__w38){var f=function(){var r=o.apply(this,arguments);setTimeout(all,40);return r};f.__w38=1;window.renderOverview_=f}
+setTimeout(all,2600);
 })();
 </script>
 </body>
